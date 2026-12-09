@@ -12,6 +12,18 @@ shared for portfolio review: no credentials, no account identifiers, and no
 live trading results (live dollar figures in the reports are illustrative;
 paper-era figures are shown as reported).
 
+**TL;DR** — Solo-built and solo-operated: market data, probability
+modeling, execution, risk controls, production supervision, and a governed
+research loop, in one system that ran unattended around the clock.
+
+| **96** | **28,700+** | **429** | **627 MB** | **30 s** |
+|---|---|---|---|---|
+| 15-min markets evaluated daily | lines of Python (88 files) | automated tests | market data recorded for replay | venue reconciliation cycle |
+
+**Skills:** Python · asyncio · WebSocket market data · REST API
+integration · probability calibration · backtesting & replay · risk
+management · production operations (systemd / launchd) · pytest · Git
+
 ## The system at a glance
 
 ![System architecture](visuals/system-architecture.svg)
@@ -100,6 +112,43 @@ if edge_cents < self.cfg.calibration_min_edge_cents:
 - **End-to-end ownership** — market data, modeling, execution, operations,
   reporting, and the research process, in one codebase with 429 tests
   (428 passing; one known date-sensitive recorder test).
+
+## Hard problems solved
+
+**The fill that didn't exist — locally.** A position appeared at the venue
+with no corresponding entry in the bot's own log: the order's read-backs
+had failed silently. Diagnosis meant going to the raw order stream rather
+than the event log. The fix: a pre-entry venue-position check and a
+reconstruction path that reads both trade legs, so local state can never
+drift from the venue unnoticed again.
+
+**The double-fill that broke the cap.** One position reached ~$33 against
+a $25 per-position cap when an order filled twice. Order placement is now
+journaled and fsynced before submission, with pacing guards, and the cap
+is enforced on venue-acknowledged state rather than local intent.
+
+**The labels that lied.** An audit found 6.8% of historical training
+labels disagreed with the venue's final resolutions — 40% in the
+closest-margin band. Conclusions drawn on them couldn't be trusted. All
+refits now use venue-final labels only, and results from the earlier era
+are permanently labeled UNVERIFIED.
+
+## Running it in production
+
+- **Supervision** — self-restarting service (systemd / launchd) with
+  starts aligned to market-window boundaries; a watchdog tracks feed,
+  window, and loop health.
+- **Feed-blindness ladder** — each feed fails differently, so detection
+  and response are per-feed: verify, at most one bounded restart, and
+  never restart a live bot blind.
+- **Continuous reconciliation** — positions and balances checked against
+  the venue every 30 seconds; reconcilable divergence is adopted and
+  reported, unreconcilable divergence halts trading.
+- **Change safety** — release deploy/rollback tooling, and chaos drills
+  (feed-kill, book-freeze, corrupted read-backs) run against the recovery
+  paths before they are needed.
+- **Reporting** — a postmortem for every window and an end-of-day report
+  every night, generated from venue-final records.
 
 ## Stack
 
