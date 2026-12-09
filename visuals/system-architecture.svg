@@ -1,76 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 545" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 590" font-family="'IBM Plex Sans',system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1000" height="545" fill="#ffffff"/>
-  <text x="20" y="38" font-size="21" font-weight="600" fill="#14181c">System Architecture — Polymarket US 15-Minute BTC Bot</text>
-  <text x="20" y="60" font-size="12.5" fill="#7a858f">One 15-minute Up/Down market per window · limit orders only · venue records are the source of truth</text>
+  <rect x="0" y="0" width="1160" height="590" fill="#f7f8f9"/>
+  <rect x="16" y="16" width="1128" height="558" rx="10" fill="#ffffff" stroke="#dde2e6"/>
+  <text x="44" y="58" font-size="20" font-weight="600" fill="#14181c">System Architecture — Polymarket US 15-Minute BTC Bot</text>
+  <text x="44" y="80" font-size="12.5" fill="#7a858f">One 15-minute Up/Down market per window. Limit orders only. Venue records are the source of truth.</text>
 
   <!-- column panels -->
   <g>
-    <rect x="20" y="80" width="225" height="252" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <rect x="265" y="80" width="225" height="252" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <rect x="510" y="80" width="225" height="252" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <rect x="755" y="80" width="225" height="252" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <text x="36" y="106" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">MARKET DATA</text>
-    <text x="281" y="106" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">SIGNAL</text>
-    <text x="526" y="106" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">DECISION</text>
-    <text x="771" y="106" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">EXECUTION</text>
+    <rect x="44" y="100" width="254" height="264" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <rect x="314" y="100" width="254" height="264" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <rect x="584" y="100" width="254" height="264" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <rect x="854" y="100" width="254" height="264" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="58" y="124" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">MARKET DATA</text>
+    <text x="328" y="124" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">SIGNAL</text>
+    <text x="598" y="124" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">DECISION</text>
+    <text x="868" y="124" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">EXECUTION</text>
   </g>
 
   <!-- data boxes -->
   <g font-size="13" fill="#14181c">
-    <rect x="36" y="120" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="48" y="139" font-weight="600">Coinbase spot feed</text><text x="48" y="156" font-size="11.5" fill="#4a545e">WebSocket ticker + REST fallback</text>
-    <rect x="36" y="174" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="48" y="193" font-weight="600">Polymarket US book</text><text x="48" y="210" font-size="11.5" fill="#4a545e">WebSocket order book + trade tape</text>
-    <rect x="36" y="228" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="48" y="247" font-weight="600">BRTI settlement feed</text><text x="48" y="264" font-size="11.5" fill="#4a545e">Venue Asset Prices API · strike + 1s series</text>
-    <rect x="36" y="282" width="193" height="38" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="48" y="305">Kraken cross-check (feed health)</text>
+    <rect x="56" y="136" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="68" y="158" font-weight="600">Coinbase spot feed</text>
+    <text x="68" y="175" font-size="11.5" fill="#4a545e">WS ticker + REST fallback</text>
+    <rect x="56" y="194" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="68" y="216" font-weight="600">Polymarket US book</text>
+    <text x="68" y="233" font-size="11.5" fill="#4a545e">WS book + trade tape</text>
+    <rect x="56" y="252" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="68" y="274" font-weight="600">BRTI settlement feed</text>
+    <text x="68" y="291" font-size="11.5" fill="#4a545e">Venue API: strike + 1s series</text>
+    <rect x="56" y="310" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="68" y="332" font-weight="600">Kraken cross-check</text>
+    <text x="68" y="349" font-size="11.5" fill="#4a545e">Feed-health second opinion</text>
   </g>
   <!-- signal boxes -->
   <g font-size="13" fill="#14181c">
-    <rect x="281" y="120" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="293" y="139" font-weight="600">Gaussian fair value</text><text x="293" y="156" font-size="11.5" fill="#4a545e">N( ln(S/K) / σ√τ ) — the ruler, not the oracle</text>
-    <rect x="281" y="174" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="293" y="193" font-weight="600">Volatility + momentum</text><text x="293" y="210" font-size="11.5" fill="#4a545e">Rolling realized σ · momentum z-score</text>
-    <rect x="281" y="228" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="293" y="247" font-weight="600">Calibration pipeline</text><text x="293" y="264" font-size="11.5" fill="#4a545e">Isotonic / Platt + shrinkage, venue-final labels</text>
-    <rect x="281" y="282" width="193" height="38" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="293" y="305">Empirical table — win rate by (z × τ)</text>
+    <rect x="326" y="136" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="338" y="158" font-weight="600">Gaussian fair value</text>
+    <text x="338" y="175" font-size="11.5" fill="#4a545e">N(ln(S/K) / sigma sqrt(tau))</text>
+    <rect x="326" y="194" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="338" y="216" font-weight="600">Volatility + momentum</text>
+    <text x="338" y="233" font-size="11.5" fill="#4a545e">Realized sigma, momentum z</text>
+    <rect x="326" y="252" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="338" y="274" font-weight="600">Calibration pipeline</text>
+    <text x="338" y="291" font-size="11.5" fill="#4a545e">Isotonic + shrinkage</text>
+    <rect x="326" y="310" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="338" y="332" font-weight="600">Empirical table</text>
+    <text x="338" y="349" font-size="11.5" fill="#4a545e">Win rate by (z, tau) bucket</text>
   </g>
   <!-- decision boxes -->
   <g font-size="13" fill="#14181c">
-    <rect x="526" y="120" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="538" y="139" font-weight="600">Edge gate</text><text x="538" y="156" font-size="11.5" fill="#4a545e">Fair ≥ 0.75 · edge ≥ 2¢ after calibration</text>
-    <rect x="526" y="174" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="538" y="193" font-weight="600">Table-blend gate</text><text x="538" y="210" font-size="11.5" fill="#4a545e">Empirical prior blends the model estimate</text>
-    <rect x="526" y="228" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="538" y="247" font-weight="600">Risk gateway</text><text x="538" y="264" font-size="11.5" fill="#4a545e">Position / capital caps · live-loss budget stop</text>
-    <rect x="526" y="282" width="193" height="38" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="538" y="305">Sizing — modified Kelly, hard cap</text>
+    <rect x="596" y="136" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="608" y="158" font-weight="600">Edge gate</text>
+    <text x="608" y="175" font-size="11.5" fill="#4a545e">Fair &gt;= 0.75, edge &gt;= 2 cents</text>
+    <rect x="596" y="194" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="608" y="216" font-weight="600">Table-blend gate</text>
+    <text x="608" y="233" font-size="11.5" fill="#4a545e">Empirical prior blends model</text>
+    <rect x="596" y="252" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="608" y="274" font-weight="600">Risk gateway</text>
+    <text x="608" y="291" font-size="11.5" fill="#4a545e">Caps + live-loss budget stop</text>
+    <rect x="596" y="310" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="608" y="332" font-weight="600">Sizing</text>
+    <text x="608" y="349" font-size="11.5" fill="#4a545e">Modified Kelly, hard cap</text>
   </g>
   <!-- execution boxes -->
   <g font-size="13" fill="#14181c">
-    <rect x="771" y="120" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="783" y="139" font-weight="600">Venue adapter</text><text x="783" y="156" font-size="11.5" fill="#4a545e">Polymarket US API · Ed25519 auth</text>
-    <rect x="771" y="174" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="783" y="193" font-weight="600">Order placement</text><text x="783" y="210" font-size="11.5" fill="#4a545e">Idempotent, journaled, pacing-guarded</text>
-    <rect x="771" y="228" width="193" height="44" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="783" y="247" font-weight="600">Exit manager</text><text x="783" y="264" font-size="11.5" fill="#4a545e">Take-profit · stop-loss · hold to settlement</text>
-    <rect x="771" y="282" width="193" height="38" rx="6" fill="#ffffff" stroke="#c9d1d7"/><text x="783" y="305">Fill simulator (paper / replay)</text>
+    <rect x="866" y="136" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="878" y="158" font-weight="600">Venue adapter</text>
+    <text x="878" y="175" font-size="11.5" fill="#4a545e">Polymarket US API, Ed25519</text>
+    <rect x="866" y="194" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="878" y="216" font-weight="600">Order placement</text>
+    <text x="878" y="233" font-size="11.5" fill="#4a545e">Idempotent, journaled, paced</text>
+    <rect x="866" y="252" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="878" y="274" font-weight="600">Exit manager</text>
+    <text x="878" y="291" font-size="11.5" fill="#4a545e">TP / stop / hold to settle</text>
+    <rect x="866" y="310" width="230" height="50" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="878" y="332" font-weight="600">Fill simulator</text>
+    <text x="878" y="349" font-size="11.5" fill="#4a545e">Paper + replay modes</text>
   </g>
 
-  <!-- inter-column arrows -->
+  <!-- inter-panel arrows -->
   <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M245,206 L265,206" marker-end="url(#arr)"/>
-    <path d="M490,206 L510,206" marker-end="url(#arr)"/>
-    <path d="M735,206 L755,206" marker-end="url(#arr)"/>
+    <path d="M298,232 L314,232" marker-end="url(#arr)"/>
+    <path d="M568,232 L584,232" marker-end="url(#arr)"/>
+    <path d="M838,232 L854,232" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- vertical connectors to bottom panels -->
+  <g stroke="#2f5d8a" stroke-width="2" fill="none">
+    <path d="M441,364 L441,392" marker-end="url(#arr)"/>
+    <path d="M981,364 L981,392" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="11" fill="#2f5d8a">
+    <text x="449" y="383">refits</text>
+    <text x="905" y="383">reconciled</text>
   </g>
 
   <!-- bottom panels -->
-  <rect x="20" y="356" width="470" height="118" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-  <rect x="510" y="356" width="470" height="118" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-  <text x="36" y="382" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">VENUE TRUTH &amp; LEARNING</text>
-  <text x="526" y="382" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">SUPERVISION &amp; OPERATIONS</text>
+  <rect x="44" y="392" width="524" height="118" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+  <rect x="584" y="392" width="524" height="118" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+  <text x="58" y="416" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">VENUE TRUTH AND LEARNING</text>
+  <text x="598" y="416" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">SUPERVISION AND OPERATIONS</text>
   <g font-size="12.5" fill="#14181c">
-    <text x="36" y="406">· Settlement = 60-second BRTI average; strike published per window</text>
-    <text x="36" y="428">· Continuous reconciliation (30s) against venue records; divergence → adopt or halt</text>
-    <text x="36" y="450">· Durable recorder (book, tape, settlement series) → deterministic replay for research</text>
-    <text x="526" y="406">· Watchdog: feed / window / loop health with an escalation ladder</text>
-    <text x="526" y="428">· Self-restarting supervisor (systemd / launchd), starts aligned to window boundaries</text>
-    <text x="526" y="450">· Release deploy / rollback tooling · chaos drills · per-window postmortems</text>
+    <text x="58" y="442">Settlement = 60-second BRTI average; strike published per window</text>
+    <text x="58" y="464">Reconciliation every 30s vs venue; divergence: adopt or halt</text>
+    <text x="58" y="486">Recorder: book, tape, settlement series, kept for replay</text>
+    <text x="598" y="442">Watchdog: feed, window, loop health, escalation ladder</text>
+    <text x="598" y="464">Self-restarting supervisor (systemd / launchd)</text>
+    <text x="598" y="486">Boundary-aligned starts; deploy / rollback tooling</text>
   </g>
-  <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M867,332 L867,344 Q867,356 855,356 L490,356" marker-end="url(#arr)"/>
-  </g>
-  <text x="500" y="512" font-size="12.5" fill="#4a545e">Feedback: calibration and the empirical table refit on venue-final labels only — local books are a cache, never the truth.</text>
+
+  <text x="580" y="542" text-anchor="middle" font-size="12.5" fill="#4a545e">Feedback loop: calibration and the empirical table refit on venue-final labels only — local books are a cache, never the truth.</text>
 </svg>

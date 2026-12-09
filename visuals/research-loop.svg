@@ -1,79 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 604" font-family="'IBM Plex Sans',system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1000" height="500" fill="#ffffff"/>
-  <text x="20" y="38" font-size="21" font-weight="600" fill="#14181c">Research Loop — How Strategy Changes Earn Promotion</text>
-  <text x="20" y="60" font-size="12.5" fill="#7a858f">A 6-hour cycle: manager / researcher split, pre-registered bars, and no change reaches the bot without evidence</text>
+  <rect x="0" y="0" width="1000" height="596" fill="#f7f8f9"/>
+  <rect x="16" y="16" width="968" height="572" rx="10" fill="#ffffff" stroke="#dde2e6"/>
+  <text x="44" y="58" font-size="20" font-weight="600" fill="#14181c">Research Loop — How Strategy Changes Earn Promotion</text>
+  <text x="44" y="80" font-size="12.5" fill="#7a858f">A 6-hour cycle: manager / researcher split, pre-registered bars, and no change reaches the bot without evidence.</text>
 
   <!-- cycle boxes -->
-  <g font-size="13" fill="#14181c">
-    <rect x="20" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <text x="104" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">1 · OBSERVE</text>
-    <text x="104" y="146" text-anchor="middle" font-size="12">Recorder data</text>
-    <text x="104" y="164" text-anchor="middle" font-size="12">Postmortems</text>
-    <text x="104" y="182" text-anchor="middle" font-size="12">Venue-final labels</text>
+  <g font-size="12.5" fill="#14181c">
+    <rect x="58" y="104" width="200" height="104" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="158" y="130" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2f5d8a">1 · OBSERVE</text>
+    <text x="158" y="154" text-anchor="middle">Recorder data</text>
+    <text x="158" y="172" text-anchor="middle">Postmortems</text>
+    <text x="158" y="190" text-anchor="middle">Venue-final labels</text>
 
-    <rect x="224" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <text x="308" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">2 · HYPOTHESIZE</text>
-    <text x="308" y="146" text-anchor="middle" font-size="12">Registry entry</text>
-    <text x="308" y="164" text-anchor="middle" font-size="12">Compass line declared</text>
-    <text x="308" y="182" text-anchor="middle" font-size="12">Pass bar + kill criterion</text>
+    <rect x="286" y="104" width="200" height="104" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="386" y="130" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2f5d8a">2 · HYPOTHESIZE</text>
+    <text x="386" y="154" text-anchor="middle">Registry entry</text>
+    <text x="386" y="172" text-anchor="middle">Compass line declared</text>
+    <text x="386" y="190" text-anchor="middle">Pass bar + kill rule</text>
 
-    <rect x="428" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <text x="512" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">3 · SHADOW</text>
-    <text x="512" y="146" text-anchor="middle" font-size="12">Built off the live path</text>
-    <text x="512" y="164" text-anchor="middle" font-size="12">Zero orders placed</text>
-    <text x="512" y="182" text-anchor="middle" font-size="12">Forward accrual</text>
+    <rect x="514" y="104" width="200" height="104" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="614" y="130" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2f5d8a">3 · SHADOW</text>
+    <text x="614" y="154" text-anchor="middle">Built off the live path</text>
+    <text x="614" y="172" text-anchor="middle">Zero orders placed</text>
+    <text x="614" y="190" text-anchor="middle">Forward accrual</text>
 
-    <rect x="632" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-    <text x="716" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">4 · EVALUATE</text>
-    <text x="716" y="146" text-anchor="middle" font-size="12">Holdout sample</text>
-    <text x="716" y="164" text-anchor="middle" font-size="12">Realistic fills</text>
-    <text x="716" y="182" text-anchor="middle" font-size="12">EV / trade after fees · 95% CI</text>
-
-    <polygon points="884,88 972,148 884,208 796,148" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
-    <text x="884" y="142" text-anchor="middle" font-weight="600" font-size="12.5">CI bottom</text>
-    <text x="884" y="160" text-anchor="middle" font-weight="600" font-size="12.5">&gt; 0 ?</text>
+    <rect x="742" y="104" width="200" height="104" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="842" y="130" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2f5d8a">4 · EVALUATE</text>
+    <text x="842" y="154" text-anchor="middle">Holdout sample</text>
+    <text x="842" y="172" text-anchor="middle">Realistic fills</text>
+    <text x="842" y="190" text-anchor="middle">EV per trade, 95% CI</text>
   </g>
   <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M188,148 L224,148" marker-end="url(#arr)"/>
-    <path d="M392,148 L428,148" marker-end="url(#arr)"/>
-    <path d="M596,148 L632,148" marker-end="url(#arr)"/>
-    <path d="M800,148 L796,148" marker-end="url(#arr)"/>
+    <path d="M258,156 L286,156" marker-end="url(#arr)"/>
+    <path d="M486,156 L514,156" marker-end="url(#arr)"/>
+    <path d="M714,156 L742,156" marker-end="url(#arr)"/>
+    <path d="M842,208 L842,232" marker-end="url(#arr)"/>
   </g>
+
+  <!-- decision diamond -->
+  <polygon points="842,232 930,280 842,328 754,280" fill="#e6eef5" stroke="#2f5d8a" stroke-width="1.5"/>
+  <text x="842" y="275" text-anchor="middle" font-size="13" font-weight="600" fill="#14181c">CI bottom</text>
+  <text x="842" y="293" text-anchor="middle" font-size="13" font-weight="600" fill="#14181c">&gt; 0?</text>
 
   <!-- outcomes -->
-  <g font-size="13" fill="#14181c">
-    <rect x="700" y="248" width="280" height="64" rx="8" fill="#eaf4ee" stroke="#2e7a4e"/>
-    <text x="840" y="274" text-anchor="middle" font-weight="700" fill="#2e7a4e">PROMOTE</text>
-    <text x="840" y="294" text-anchor="middle" font-size="12">Pull request → operator merges → rolling refits</text>
-
-    <rect x="380" y="248" width="280" height="64" rx="8" fill="#f9ecec" stroke="#b03a3a"/>
-    <text x="520" y="274" text-anchor="middle" font-weight="700" fill="#b03a3a">KILL OR ITERATE</text>
-    <text x="520" y="294" text-anchor="middle" font-size="12">Verdict logged with the evidence — dead ends stay dead</text>
+  <g font-size="12.5" fill="#14181c">
+    <rect x="692" y="360" width="250" height="64" rx="8" fill="#eaf4ee" stroke="#2e7a4e"/>
+    <text x="817" y="386" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#2e7a4e">PROMOTE</text>
+    <text x="817" y="406" text-anchor="middle">PR + operator merge + refits</text>
+    <rect x="394" y="360" width="250" height="64" rx="8" fill="#f9ecec" stroke="#b03a3a"/>
+    <text x="519" y="386" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#b03a3a">KILL OR ITERATE</text>
+    <text x="519" y="406" text-anchor="middle">Verdict + evidence logged</text>
   </g>
   <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M884,208 L884,248" marker-end="url(#arr)"/>
-    <path d="M830,148 L700,148" stroke="none"/>
-    <path d="M796,160 Q700,230 640,248" marker-end="url(#arr)"/>
+    <path d="M842,328 L842,360" marker-end="url(#arr)"/>
+    <path d="M754,280 L519,280 L519,360" marker-end="url(#arr)"/>
   </g>
-  <g font-size="11.5" font-weight="600">
-    <text x="894" y="232" fill="#2e7a4e">YES</text>
-    <text x="726" y="216" fill="#b03a3a">NO</text>
+  <g font-size="11" font-weight="600">
+    <text x="852" y="350" fill="#2e7a4e">YES</text>
+    <text x="620" y="270" fill="#b03a3a">NO</text>
   </g>
 
   <!-- return loop -->
   <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M520,312 L520,352 L104,352 L104,200" marker-end="url(#arr)"/>
-    <path d="M840,312 L840,376 L104,376" stroke-dasharray="5,4"/>
+    <path d="M519,424 L519,470 L158,470" />
+    <path d="M817,424 L817,494 L158,494" stroke-dasharray="5,4"/>
+    <path d="M158,494 L158,216" marker-end="url(#arr)"/>
   </g>
-  <text x="300" y="344" font-size="12" fill="#4a545e">Every outcome feeds the next observation cycle</text>
+  <text x="330" y="460" font-size="12" fill="#7a858f">Every outcome feeds the next observation cycle</text>
 
   <!-- governance strip -->
-  <rect x="20" y="408" width="960" height="64" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
-  <text x="36" y="434" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">GOVERNANCE</text>
-  <text x="36" y="456" font-size="12.5" fill="#14181c">Money decisions — sizing, caps, live status — stay with the operator · Results are labeled UNVERIFIED until they rest on realistic fills · Settled decisions are never re-litigated by the loop</text>
+  <rect x="44" y="512" width="912" height="60" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+  <text x="500" y="537" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.6" fill="#2f5d8a">GOVERNANCE</text>
+  <text x="500" y="557" text-anchor="middle" font-size="12.5" fill="#14181c">Money decisions stay with the operator · results are UNVERIFIED until realistic fills · settled decisions stand</text>
 </svg>

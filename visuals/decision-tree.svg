@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 882" font-family="'IBM Plex Sans',system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
@@ -7,77 +7,78 @@
       <path d="M0,0 L10,5 L0,10 z" fill="#7a858f"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1000" height="660" fill="#ffffff"/>
-  <text x="20" y="38" font-size="21" font-weight="600" fill="#14181c">Decision Tree — One 15-Minute Window</text>
-  <text x="20" y="60" font-size="12.5" fill="#7a858f">Every gate must pass before capital is committed; every position is managed against the same rules until settlement</text>
+  <rect x="0" y="0" width="1000" height="882" fill="#f7f8f9"/>
+  <rect x="16" y="16" width="968" height="850" rx="10" fill="#ffffff" stroke="#dde2e6"/>
+  <text x="44" y="58" font-size="20" font-weight="600" fill="#14181c">Decision Tree — One 15-Minute Window</text>
+  <text x="44" y="80" font-size="12.5" fill="#7a858f">Every gate must pass before capital is committed; every position is managed against the same rules until settlement.</text>
 
   <!-- main flow, center x=330 -->
   <g font-size="13.5" fill="#14181c">
-    <rect x="170" y="84" width="320" height="46" rx="23" fill="#2f5d8a"/>
-    <text x="330" y="104" text-anchor="middle" fill="#ffffff" font-weight="600">Window opens</text>
-    <text x="330" y="121" text-anchor="middle" fill="#dbe7f2" font-size="11.5">Strike = 60-second BRTI average, published by the venue</text>
+    <rect x="150" y="104" width="360" height="48" rx="24" fill="#2f5d8a"/>
+    <text x="330" y="124" text-anchor="middle" fill="#ffffff" font-weight="600">Window opens</text>
+    <text x="330" y="141" text-anchor="middle" fill="#cfe0ee" font-size="11.5">Strike = 60-second BRTI average, published by the venue</text>
 
-    <rect x="170" y="158" width="320" height="46" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="330" y="178" text-anchor="middle" font-weight="600">Compute fair value</text>
-    <text x="330" y="195" text-anchor="middle" font-size="11.5" fill="#4a545e">Gaussian N(d) → calibration → empirical table blend</text>
+    <rect x="150" y="176" width="360" height="52" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="330" y="198" text-anchor="middle" font-weight="600">Compute fair value</text>
+    <text x="330" y="215" text-anchor="middle" font-size="11.5" fill="#4a545e">Gaussian N(d), calibration, empirical table blend</text>
 
-    <polygon points="330,232 470,278 330,324 190,278" fill="#eef1f3" stroke="#2f5d8a" stroke-width="1.5"/>
-    <text x="330" y="272" text-anchor="middle" font-weight="600">Fair ≥ 0.75 and edge ≥ 2¢</text>
-    <text x="330" y="290" text-anchor="middle" font-size="11.5" fill="#4a545e">after calibration?</text>
+    <polygon points="330,252 510,300 330,348 150,300" fill="#e6eef5" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="330" y="295" text-anchor="middle" font-weight="600">Fair &gt;= 0.75 and edge &gt;= 2&#162;</text>
+    <text x="330" y="313" text-anchor="middle" font-size="11.5" fill="#4a545e">after calibration?</text>
 
-    <polygon points="330,352 470,398 330,444 190,398" fill="#eef1f3" stroke="#2f5d8a" stroke-width="1.5"/>
-    <text x="330" y="392" text-anchor="middle" font-weight="600">Time left &gt; 240s and the</text>
-    <text x="330" y="410" text-anchor="middle" font-size="11.5" fill="#4a545e">empirical table agrees?</text>
+    <polygon points="330,372 510,420 330,468 150,420" fill="#e6eef5" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="330" y="415" text-anchor="middle" font-weight="600">Time left &gt; 240s and</text>
+    <text x="330" y="433" text-anchor="middle" font-size="11.5" fill="#4a545e">the empirical table agrees?</text>
 
-    <polygon points="330,472 470,518 330,564 190,518" fill="#eef1f3" stroke="#2f5d8a" stroke-width="1.5"/>
-    <text x="330" y="512" text-anchor="middle" font-weight="600">Risk gateway clear?</text>
-    <text x="330" y="530" text-anchor="middle" font-size="11.5" fill="#4a545e">Caps, turnover, budget stop</text>
+    <polygon points="330,492 510,540 330,588 150,540" fill="#e6eef5" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="330" y="535" text-anchor="middle" font-weight="600">Risk gateway clear?</text>
+    <text x="330" y="553" text-anchor="middle" font-size="11.5" fill="#4a545e">Caps, turnover, budget stop</text>
+
+    <rect x="150" y="612" width="360" height="56" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="330" y="636" text-anchor="middle" font-weight="600">Size + place limit order</text>
+    <text x="330" y="653" text-anchor="middle" font-size="11.5" fill="#4a545e">Modified Kelly, per-position cap, 5-share minimum</text>
+
+    <rect x="150" y="692" width="360" height="62" rx="6" fill="#ffffff" stroke="#dde2e6"/>
+    <text x="330" y="714" text-anchor="middle" font-weight="600">Manage the position</text>
+    <text x="330" y="731" text-anchor="middle" font-size="11.5" fill="#4a545e">Bid &gt;= 0.97: take profit</text>
+    <text x="330" y="747" text-anchor="middle" font-size="11.5" fill="#4a545e">Down 10&#162; for 12s: stop-loss; else hold</text>
+
+    <rect x="150" y="778" width="360" height="48" rx="24" fill="#2f5d8a"/>
+    <text x="330" y="798" text-anchor="middle" fill="#ffffff" font-weight="600">Settlement + postmortem</text>
+    <text x="330" y="815" text-anchor="middle" fill="#cfe0ee" font-size="11.5">60s BRTI average, reconcile, learn</text>
   </g>
 
-  <!-- skip column -->
+  <!-- skip boxes -->
   <g font-size="13" fill="#14181c">
-    <rect x="640" y="255" width="300" height="46" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="790" y="283" text-anchor="middle">Skip the window — no position</text>
-    <rect x="640" y="375" width="300" height="46" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="790" y="403" text-anchor="middle">Skip — late entries are the toxic cohort</text>
-    <rect x="640" y="495" width="300" height="46" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="790" y="523" text-anchor="middle">Blocked — logged, reported, never forced</text>
+    <rect x="610" y="277" width="340" height="46" rx="6" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="780" y="305" text-anchor="middle">Skip the window — no position</text>
+    <rect x="610" y="397" width="340" height="46" rx="6" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="780" y="425" text-anchor="middle">Skip — late entries are the toxic cohort</text>
+    <rect x="610" y="517" width="340" height="46" rx="6" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="780" y="545" text-anchor="middle">Blocked — logged, reported, never forced</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#2f5d8a" stroke-width="2" fill="none">
+    <path d="M330,152 L330,176" marker-end="url(#arr)"/>
+    <path d="M330,228 L330,252" marker-end="url(#arr)"/>
+    <path d="M330,348 L330,372" marker-end="url(#arr)"/>
+    <path d="M330,468 L330,492" marker-end="url(#arr)"/>
+    <path d="M330,588 L330,612" marker-end="url(#arr)"/>
+    <path d="M330,668 L330,692" marker-end="url(#arr)"/>
+    <path d="M330,754 L330,778" marker-end="url(#arr)"/>
   </g>
   <g stroke="#7a858f" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
-    <path d="M470,278 L640,278" marker-end="url(#arrD)"/>
-    <path d="M470,398 L640,398" marker-end="url(#arrD)"/>
-    <path d="M470,518 L640,518" marker-end="url(#arrD)"/>
+    <path d="M510,300 L610,300" marker-end="url(#arrD)"/>
+    <path d="M510,420 L610,420" marker-end="url(#arrD)"/>
+    <path d="M510,540 L610,540" marker-end="url(#arrD)"/>
   </g>
-  <g font-size="11.5" fill="#7a858f">
-    <text x="548" y="268">NO</text><text x="548" y="388">NO</text><text x="548" y="508">NO</text>
-  </g>
-
-  <!-- vertical arrows + YES labels -->
-  <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M330,130 L330,158" marker-end="url(#arr)"/>
-    <path d="M330,204 L330,232" marker-end="url(#arr)"/>
-    <path d="M330,324 L330,352" marker-end="url(#arr)"/>
-    <path d="M330,444 L330,472" marker-end="url(#arr)"/>
-    <path d="M330,564 L330,592" marker-end="url(#arr)"/>
-  </g>
-  <g font-size="11.5" fill="#2f5d8a" font-weight="600">
-    <text x="342" y="346">YES</text><text x="342" y="466">YES</text><text x="342" y="586">YES</text>
-  </g>
-
-  <!-- bottom action row -->
-  <g font-size="13" fill="#14181c">
-    <rect x="20" y="592" width="290" height="52" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="165" y="614" text-anchor="middle" font-weight="600">Size + place limit order</text>
-    <text x="165" y="632" text-anchor="middle" font-size="11.5" fill="#4a545e">Modified Kelly · per-position cap · 5-share minimum</text>
-    <rect x="355" y="592" width="290" height="52" rx="6" fill="#ffffff" stroke="#c9d1d7"/>
-    <text x="500" y="614" text-anchor="middle" font-weight="600">Manage the position</text>
-    <text x="500" y="632" text-anchor="middle" font-size="11.5" fill="#4a545e">Bid ≥ 0.97 → take profit · −10¢ for 12s → stop · else hold</text>
-    <rect x="690" y="592" width="290" height="52" rx="23" fill="#2f5d8a"/>
-    <text x="835" y="614" text-anchor="middle" fill="#ffffff" font-weight="600">Settlement + postmortem</text>
-    <text x="835" y="632" text-anchor="middle" fill="#dbe7f2" font-size="11.5">60s BRTI average · reconcile · learn</text>
-  </g>
-  <g stroke="#2f5d8a" stroke-width="2" fill="none">
-    <path d="M310,618 L355,618" marker-end="url(#arr)"/>
-    <path d="M645,618 L690,618" marker-end="url(#arr)"/>
+  <g font-size="11" font-weight="600">
+    <text x="340" y="366" fill="#2f5d8a">YES</text>
+    <text x="340" y="486" fill="#2f5d8a">YES</text>
+    <text x="340" y="606" fill="#2f5d8a">YES</text>
+    <text x="548" y="290" fill="#7a858f">NO</text>
+    <text x="548" y="410" fill="#7a858f">NO</text>
+    <text x="548" y="530" fill="#7a858f">NO</text>
   </g>
 </svg>
