@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 316" font-family="'IBM Plex Sans',system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="1120" height="316" fill="#f7f8f9"/>
+  <rect x="16" y="16" width="1088" height="284" rx="10" fill="#ffffff" stroke="#dde2e6"/>
+  <text x="44" y="50" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7a858f">END-OF-DAY SNAPSHOT · TEMPLATE V1.0</text>
+  <rect x="952" y="32" width="124" height="26" rx="13" fill="#e6eef5"/>
+  <text x="1014" y="49" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.6" fill="#2f5d8a">SAMPLE</text>
+  <text x="44" y="78" font-size="19" font-weight="600" fill="#14181c">Tuesday, December 8, 2026 — first full live day</text>
+
+  <!-- KPI tiles -->
+  <g>
+    <rect x="44" y="96" width="249" height="120" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="60" y="122" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#7a858f">DAY P/L — LIVE</text>
+    <text x="60" y="156" font-size="25" font-weight="600" fill="#b03a3a">-$3.96</text>
+    <text x="60" y="180" font-size="11.5" fill="#4a545e">31 windows · $550.61 staked</text>
+    <text x="60" y="198" font-size="11.5" fill="#4a545e">Live segment to date: -$39.51</text>
+
+    <rect x="305" y="96" width="249" height="120" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="321" y="122" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#7a858f">RECORD — LIVE</text>
+    <text x="321" y="156" font-size="25" font-weight="600" fill="#14181c">16 W · 13 L · 2 F</text>
+    <text x="321" y="180" font-size="11.5" fill="#4a545e">55% of decided windows</text>
+    <text x="321" y="198" font-size="11.5" fill="#4a545e">35 legs placed</text>
+
+    <rect x="566" y="96" width="249" height="120" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="582" y="122" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#7a858f">MAX DRAWDOWN — LIVE</text>
+    <text x="582" y="156" font-size="25" font-weight="600" fill="#b03a3a">-$67.08</text>
+    <text x="582" y="180" font-size="11.5" fill="#4a545e">Intraday, live segment</text>
+    <text x="582" y="198" font-size="11.5" fill="#4a545e">Recovered to -$26.75 by the close</text>
+
+    <rect x="827" y="96" width="249" height="120" rx="8" fill="#f7f8f9" stroke="#dde2e6"/>
+    <text x="843" y="122" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#7a858f">EXITS VS HOLDING</text>
+    <text x="843" y="156" font-size="25" font-weight="600" fill="#2e7a4e">+$21.14</text>
+    <text x="843" y="180" font-size="11.5" fill="#4a545e">What the exit rules added</text>
+    <text x="843" y="198" font-size="11.5" fill="#4a545e">vs holding every leg to settlement</text>
+  </g>
+
+  <!-- paper strip -->
+  <rect x="44" y="232" width="1032" height="44" rx="8" fill="#e6eef5"/>
+  <text x="560" y="259" text-anchor="middle" font-size="12.5" fill="#14181c">Paper era (closed): +$4,595.61 adjusted · +$6,113.57 raw — reported in its own labeled section, never blended with live.</text>
+</svg>
