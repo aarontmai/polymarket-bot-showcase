@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polymarket BTC Trading Bot — End-of-Day Reports</title>
+<style>
+  :root{
+    --bg:#f7f8f9; --surface:#ffffff; --ink:#14181c; --ink2:#4a545e; --ink3:#7a858f;
+    --line:#dde2e6; --accent:#2f5d8a; --accent-soft:#e6eef5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+  h1{font-size:24px;font-weight:600;margin:0 0 8px}
+  .dek{color:var(--ink2);font-size:14.5px;line-height:1.55;margin:0 0 28px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+        padding:10px 22px;margin:0 0 24px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+       padding:13px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row a{color:var(--accent);text-decoration:none;font-weight:600;font-size:15px}
+  .row a:hover{text-decoration:underline}
+  .row .what{color:var(--ink3);font-size:13px;text-align:right}
+  .foot{color:var(--ink3);font-size:13px;line-height:1.6}
+  .foot a{color:var(--accent);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>End-of-Day Reports</h1>
+  <p class="dek">Daily end-of-day snapshots for an automated trading system on the
+  15-minute Bitcoin Up/Down markets on Polymarket US — headline verdict, exit quality,
+  calibration, evidence quality, and a full per-window log. Paper and live figures are
+  always in separate, labeled sections.</p>
+  <div class="card">
+    <div class="row"><a href="reports/eod-snapshot-2026-12-08.html">EOD Snapshot — Dec 8, 2026</a><span class="what">First full live day + closed paper-era summary</span></div>
+    <div class="row"><a href="reports/eod-snapshot-2026-12-07.html">EOD Snapshot — Dec 7, 2026</a><span class="what">Paper era closes; first live evening</span></div>
+    <div class="row"><a href="reports/eod-snapshot-2026-12-06.html">EOD Snapshot — Dec 6, 2026</a><span class="what">Paper era</span></div>
+    <div class="row"><a href="reports/eod-snapshot-2026-12-05.html">EOD Snapshot — Dec 5, 2026</a><span class="what">Paper era</span></div>
+    <div class="row"><a href="reports/eod-snapshot-2026-12-04.html">EOD Snapshot — Dec 4, 2026</a><span class="what">Paper era</span></div>
+  </div>
+  <p class="foot">Showcase editions: paper-era figures are as reported; live dollar figures are
+  illustrative (uniformly scaled, relationships preserved). Full project:
+  <a href="https://github.com/aarontmai/polymarket-bot-showcase">github.com/aarontmai/polymarket-bot-showcase</a>.</p>
+</div>
+</body>
+</html>
