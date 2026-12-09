@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+proxy.env
+*.log
+reports/events.jsonl
+reports/learning.jsonl
+reports/state.json
+reports/status.json

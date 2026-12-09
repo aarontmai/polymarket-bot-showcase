@@ -1,0 +1,17 @@
+[Unit]
+Description=Polymarket US 15-min BTC bot (mode from .env: DRY_RUN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__REPO__
+EnvironmentFile=__REPO__/proxy.env
+ExecStart=__REPO__/run_bot.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:__REPO__/bot-service.log
+StandardError=append:__REPO__/bot-service.log
+
+[Install]
+WantedBy=multi-user.target

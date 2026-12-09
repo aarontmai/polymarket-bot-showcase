@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)", "Bash(python3:*)", "Bash(pytest:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git show:*)",
+      "Bash(git branch:*)", "Bash(git checkout:*)", "Bash(git switch:*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git fetch:*)",
+      "Bash(git push -u origin research/:*)", "Bash(git push origin research/:*)",
+      "Bash(gh pr create:*)", "Bash(gh pr view:*)", "Bash(gh pr list:*)", "Bash(gh pr comment:*)",
+      "Bash(ls:*)", "Bash(tail:*)", "Bash(wc:*)", "Bash(zcat:*)", "Bash(gzip:*)"
+    ],
+    "deny": [
+      "Read(./.env)", "Read(./proxy.env)", "Edit(./.env)", "Write(./.env)",
+      "Edit(./tests/test_guardrails.py)", "Write(./tests/test_guardrails.py)",
+      "Edit(./CLAUDE.md)", "Write(./CLAUDE.md)",
+      "Edit(./.claude/settings.json)", "Write(./.claude/settings.json)",
+      "Bash(git push origin main:*)", "Bash(git push --force:*)", "Bash(git push -f:*)",
+      "Bash(git merge:*)", "Bash(git rebase:*)", "Bash(git reset --hard:*)",
+      "Bash(gh pr merge:*)", "Bash(launchctl:*)", "Bash(systemctl:*)",
+      "Bash(kill:*)", "Bash(pkill:*)", "Bash(killall:*)", "Bash(rm -rf:*)",
+      "Bash(security:*)", "Bash(cat .env:*)", "Bash(env:*)", "Bash(printenv:*)"
+    ]
+  }
+}

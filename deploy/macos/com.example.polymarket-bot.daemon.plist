@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PREPARED, NOT INSTALLED — Phase 2 robustness item 7 (2026-12-08).
+
+  System LaunchDaemon variant of com.example.polymarket-bot. Runs the
+  SAME caffeinate + run_bot_mac.sh entry point as the current
+  LaunchAgent, but in the system domain: it starts at boot (after the
+  FileVault unlock), survives mai logging out, and does not depend on
+  a GUI session existing.
+
+  UserName=mai is deliberate: the job keeps mai's uid, so ~/polymarket-bot
+  file ownership, the 0600 .env, and the uv-managed venv under
+  /Users/<user>/.local all behave exactly as they do under the agent.
+  Running as root instead would make bot-written files root-owned and
+  break mai's SSH maintenance access.
+
+  Install (the operator, sudo — see LAUNCHDAEMON_MIGRATION.md):
+      sudo cp deploy/macos/com.example.polymarket-bot.daemon.plist \
+              /Library/LaunchDaemons/com.example.polymarket-bot.plist
+      sudo chown root:wheel /Library/LaunchDaemons/com.example.polymarket-bot.plist
+      sudo launchctl bootstrap system /Library/LaunchDaemons/com.example.polymarket-bot.plist
+  Only AFTER the current LaunchAgent has been booted out and disabled
+  (two supervisors = two bots).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.example.polymarket-bot</string>
+	<key>UserName</key>
+	<string>mai</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-ims</string>
+		<string>/Users/<user>/polymarket-bot/run_bot_mac.sh</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/<user>/polymarket-bot</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>StandardOutPath</key>
+	<string>/Users/<user>/polymarket-bot/launchd-out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/<user>/polymarket-bot/launchd-err.log</string>
+</dict>
+</plist>
