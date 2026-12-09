@@ -11,8 +11,8 @@ It is shared for portfolio/recruiting review. Credentials, API keys, account
 identifiers, infrastructure addresses, and live balances/P&L have been removed
 or replaced with illustrative figures (`.env.example` shows the configuration
 shape with empty values). The code is otherwise the production code, and the
-test suite passes: **428 of 429 tests** (the one failure is a known
-date-sensitive recorder test, documented in the repo).
+test suite passes: **429 of 429 tests**, verified on every push by
+GitHub Actions (see the badge in the README).
 
 ## Where to look
 

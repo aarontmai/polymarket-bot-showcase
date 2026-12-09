@@ -44,18 +44,26 @@ DAY = "2026-12-08"
 
 
 def _read_tape_records(root):
-    day_dir = os.path.join(root, DAY)
+    # Read back every tape segment under the root, across all day folders.
+    # The writer files each record under its own UTC day, and the live
+    # recorder stamps arrival time — so a reader pinned to one calendar
+    # day (this helper used to read only DAY) silently finds nothing
+    # once the run date moves past the fixture date.
     records = []
-    if not os.path.isdir(day_dir):
+    if not os.path.isdir(root):
         return records
-    for name in sorted(os.listdir(day_dir)):
-        if not name.startswith("tape-"):
+    for day in sorted(os.listdir(root)):
+        day_dir = os.path.join(root, day)
+        if not os.path.isdir(day_dir):
             continue
-        path = os.path.join(day_dir, name)
-        opener = gzip.open if name.endswith(".gz") else open
-        with opener(path, "rt", encoding="utf-8") as fh:
-            for line in fh:
-                records.append(json.loads(line))
+        for name in sorted(os.listdir(day_dir)):
+            if not name.startswith("tape-"):
+                continue
+            path = os.path.join(day_dir, name)
+            opener = gzip.open if name.endswith(".gz") else open
+            with opener(path, "rt", encoding="utf-8") as fh:
+                for line in fh:
+                    records.append(json.loads(line))
     return records
 
 

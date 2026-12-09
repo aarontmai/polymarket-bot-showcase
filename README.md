@@ -1,5 +1,7 @@
 # Polymarket BTC Trading Bot — Showcase Edition
 
+[![tests](https://github.com/aarontmai/polymarket-bot-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/aarontmai/polymarket-bot-showcase/actions/workflows/tests.yml)
+
 An automated trading system for the 15-minute Bitcoin Up/Down markets on
 **Polymarket US** (the CFTC-regulated US venue). It watches the market,
 prices each window with a calibrated probability model, decides whether an
@@ -110,8 +112,8 @@ if edge_cents < self.cfg.calibration_min_edge_cents:
 - **Risk discipline** — hard position and capital caps, a live-loss budget
   stop, and a fail-closed rule: missing data means no trading.
 - **End-to-end ownership** — market data, modeling, execution, operations,
-  reporting, and the research process, in one codebase with 429 tests
-  (428 passing; one known date-sensitive recorder test).
+  reporting, and the research process, in one codebase with 429 tests,
+  all passing and verified in CI on every push.
 
 ## Hard problems solved
 
