@@ -1,0 +1,578 @@
+<!doctype html>
+<!-- Showcase edition (2026-12-09): prepared for portfolio review. Paper-era figures are as reported. Live dollar figures are illustrative (uniformly scaled, relationships preserved); account balances are illustrative; material concerning account activity outside the bot has been removed. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Polymarket Bot — EOD Snapshot Dec 4, 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f5f3;
+        --surface: #ffffff;
+        --surface-2: #eceee9;
+        --ink: #161a17;
+        --ink-2: #4c554e;
+        --ink-3: #7a857c;
+        --line: #d8dcd4;
+        --pos: #0d7a3f;
+        --pos-bg: #e2f2e7;
+        --neg: #b3261e;
+        --neg-bg: #f9e6e4;
+        --amber: #8a5a00;
+        --amber-bg: #fdf0d3;
+        --amber-line: #d9a521;
+        --accent: #0d5c46;
+        --chart-line: #0d7a3f;
+        --chart-fill: rgba(13, 122, 63, 0.12);
+        --grid: #dde1da;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e120f;
+          --surface: #171c18;
+          --surface-2: #1f2620;
+          --ink: #e8ece8;
+          --ink-2: #a9b4ab;
+          --ink-3: #76816f;
+          --line: #2b332c;
+          --pos: #4cc97e;
+          --pos-bg: #14301f;
+          --neg: #f08079;
+          --neg-bg: #3a1d1a;
+          --amber: #f2c14e;
+          --amber-bg: #33290f;
+          --amber-line: #a97f1d;
+          --accent: #4cc97e;
+          --chart-line: #4cc97e;
+          --chart-fill: rgba(76, 201, 126, 0.14);
+          --grid: #262e27;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- header ---------- */
+      .paper-strip {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        background: var(--amber-bg);
+        border: 1px solid var(--amber-line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 18px;
+      }
+      .paper-badge {
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 700; font-size: 15px; letter-spacing: 0.14em;
+        background: var(--amber-line); color: #161a17;
+        padding: 3px 12px; border-radius: 4px;
+      }
+      .paper-strip p { margin: 0; color: var(--amber); font-size: 13.5px; font-weight: 500; }
+      @media (prefers-color-scheme: dark) { .paper-strip p { color: var(--amber); } }
+
+      h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.01em; }
+      .sub { color: var(--ink-2); margin: 0 0 4px; font-size: 14.5px; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 6px 22px;
+        color: var(--ink-3); font-size: 12.5px; margin: 10px 0 26px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+      .meta b { color: var(--ink-2); font-weight: 600; }
+
+      h2 {
+        font-size: 18px; font-weight: 700; margin: 34px 0 4px;
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      }
+      h2 .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700;
+        letter-spacing: 0.12em; color: var(--amber);
+        border: 1px solid var(--amber-line); background: var(--amber-bg);
+        padding: 1px 7px; border-radius: 3px;
+      }
+      .section-note { color: var(--ink-2); font-size: 13.5px; margin: 0 0 14px; max-width: 78ch; }
+
+      /* ---------- stat cards ---------- */
+      .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 16px 14px;
+      }
+      .card .label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+      .card .big { font-family: "IBM Plex Mono", monospace; font-size: 30px; font-weight: 700; line-height: 1.1; margin: 0; }
+      .card .detail { font-size: 13px; color: var(--ink-2); margin: 7px 0 0; }
+      .card .detail .mono { font-size: 12.5px; }
+      .pos { color: var(--pos); }
+      .neg { color: var(--neg); }
+
+      /* ---------- panels ---------- */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 18px;
+      }
+      .panel + .panel { margin-top: 12px; }
+      .panel h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+      .panel p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+      .panel p:last-child { margin-bottom: 0; }
+      .panel p b, .panel li b { color: var(--ink); }
+
+      .alert {
+        border: 1px solid var(--amber-line); background: var(--amber-bg);
+        border-radius: 10px; padding: 16px 18px;
+      }
+      .alert h3 { margin: 0 0 8px; font-size: 15px; color: var(--amber); }
+      .alert p { margin: 0 0 8px; font-size: 14px; color: var(--ink); }
+      .alert p:last-child { margin-bottom: 0; }
+
+      /* cash reconciliation */
+      .cash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+      @media (max-width: 760px) { .cash-grid { grid-template-columns: 1fr; } }
+      .cash-cell { background: var(--surface-2); border-radius: 8px; padding: 14px 16px; }
+      .cash-cell .label { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 5px; }
+      .cash-cell .amt { font-family: "IBM Plex Mono", monospace; font-size: 24px; font-weight: 700; margin: 0; }
+      .cash-cell .detail { font-size: 12.5px; color: var(--ink-2); margin: 5px 0 0; }
+
+      /* ---------- chart ---------- */
+      .chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 14px 10px; }
+      .chart-box svg { display: block; width: 100%; height: auto; }
+      .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 8px 6px 6px; font-size: 12.5px; color: var(--ink-2); }
+      .chart-legend .swatch { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+
+      /* ---------- tables ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+      thead th {
+        text-align: left; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--ink-3); font-weight: 600; padding: 10px 14px;
+        border-bottom: 1px solid var(--line); background: var(--surface-2); white-space: nowrap;
+      }
+      tbody td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tbody tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13px; white-space: nowrap; }
+      tfoot td { padding: 10px 14px; font-weight: 700; border-top: 2px solid var(--line); background: var(--surface-2); }
+      .rule { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+      /* calibration bars */
+      .cal-row { display: grid; grid-template-columns: 150px 1fr 118px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .cal-row:last-child { border-bottom: none; }
+      .cal-band { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 14px; }
+      .cal-band small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+      .bars { display: grid; gap: 5px; }
+      .bar-line { display: grid; grid-template-columns: 74px 1fr 52px; gap: 8px; align-items: center; font-size: 11.5px; color: var(--ink-2); }
+      .bar-track { height: 9px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 3px; }
+      .bar-fill.pred { background: var(--ink-3); }
+      .bar-fill.real { background: var(--neg); }
+      .bar-val { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-align: right; }
+      .cal-gap { text-align: right; }
+      .cal-gap .gap-big { font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 700; color: var(--neg); display: block; }
+      .cal-gap small { color: var(--ink-3); font-size: 11.5px; }
+      @media (max-width: 640px) {
+        .cal-row { grid-template-columns: 1fr; gap: 8px; }
+        .cal-gap { text-align: left; }
+        .cal-gap .gap-big { display: inline; margin-right: 8px; }
+      }
+
+      /* per-window table */
+      .win-table td.time { font-family: "IBM Plex Mono", monospace; font-weight: 600; white-space: nowrap; }
+      .win-table td.slug { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+      .leg { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; white-space: nowrap; }
+      .leg .side-up { color: var(--accent); font-weight: 600; }
+      .leg .side-down { color: var(--ink); font-weight: 600; }
+      .leg .exit { color: var(--ink-3); font-size: 11.5px; }
+      .win-summary { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13px; color: var(--ink-2); margin: 0 0 12px; }
+      .win-summary .mono { font-weight: 600; color: var(--ink); }
+
+      @media (max-width: 680px) {
+        .win-table thead { display: none; }
+        .win-table, .win-table tbody, .win-table tr, .win-table td { display: block; width: 100%; }
+        .win-table tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+        .win-table tr:last-child { border-bottom: none; }
+        .win-table td { border: none; padding: 2px 0; }
+        .win-table td.slug { display: inline; margin-left: 8px; }
+        .win-table td.time { display: inline; }
+        .win-table td.num { text-align: left; display: inline-block; margin-right: 18px; }
+        .win-table td.num::before { content: attr(data-label) " "; color: var(--ink-3); font-family: "IBM Plex Sans", sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+      }
+
+      @media (max-width: 680px) {
+        .mini-table thead { display: none; }
+        .mini-table, .mini-table tbody, .mini-table tfoot, .mini-table tr, .mini-table td { display: block; width: 100%; }
+        .mini-table tr { padding: 8px 2px; border-bottom: 1px solid var(--line); }
+        .mini-table tbody tr:last-child { border-bottom: none; }
+        .mini-table td { border: none; padding: 2px 0; }
+        .mini-table td.num { text-align: left; display: inline-block; margin-right: 16px; }
+        .mini-table td.num::before { content: attr(data-label) " "; color: var(--ink-3); font-family: "IBM Plex Sans", sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .mini-table tfoot td { background: none; border-top: none; padding: 2px 0; }
+        .mini-table tfoot td.num { font-weight: 700; }
+      }
+
+      footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
+      footer p { margin: 0 0 6px; max-width: 85ch; }
+      code { font-family: "IBM Plex Mono", monospace; font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="paper-strip" role="note">
+        <span class="paper-badge">PAPER</span>
+        <p>Everything on this page is paper trading — dry-run mode (<code>dry_run</code>). No real money is at risk; all P/L and cash figures are simulated.</p>
+      </div>
+
+      <h1>Polymarket Bot — EOD Snapshot, Dec 4, 2026</h1>
+      <p class="sub">BTC 15-minute up/down scalping bot, running on the Mac mini. End-of-day results for Friday, December 4, 2026 (America/Los_Angeles), plus the full mini-era record.</p>
+      <div class="meta">
+        <span><b>Mode:</b> dry_run (PAPER)</span>
+        <span><b>Data pulled:</b> Dec 4, 2026, ~22:53 PT</span>
+        <span><b>Sources:</b> status.json · state.json · learning.jsonl</span>
+        <span><b>Mini era:</b> from Nov 22, 2026, 17:00 PT</span>
+      </div>
+
+      <!-- ============ HEADLINE ============ -->
+      <div class="cards">
+        <div class="card">
+          <p class="label">Today · Dec 4 P/L (Paper)</p>
+          <p class="big pos">+$280.16</p>
+          <p class="detail"><span class="mono">72</span> windows · <span class="mono">57 W / 15 L</span> · <span class="mono">79.2%</span> win rate · <span class="mono">78</span> legs</p>
+        </div>
+        <div class="card">
+          <p class="label">Mini-Era P/L · Adjusted (Paper)</p>
+          <p class="big pos">+$3,898.85</p>
+          <p class="detail"><span class="mono">928</span> windows · <span class="mono">638</span> wins · excludes the penny-fill window (see Known Distortions)</p>
+        </div>
+        <div class="card">
+          <p class="label">Mini-Era P/L · Raw (Paper)</p>
+          <p class="big pos">+$5,416.81</p>
+          <p class="detail"><span class="mono">929</span> windows · <span class="mono">639 W / 289 L / 1 flat</span> · <span class="mono">1,013</span> legs</p>
+        </div>
+        <div class="card">
+          <p class="label">Paper Cash · Bot-Reported</p>
+          <p class="big">$3,268.64</p>
+          <p class="detail">Simulated cash from <span class="mono">status.json</span> — sits <span class="mono neg">−$1,630.21</span> below the re-anchored level (below)</p>
+        </div>
+      </div>
+
+      <!-- ============ EQUITY CURVE ============ -->
+      <h2>Cumulative equity curve <span class="tag">PAPER</span></h2>
+      <p class="section-note">Daily cumulative P/L for the artifact-adjusted series, mini era Nov 22 – Dec 4, 2026. The raw series ends higher at +$5,416.81 on Dec 4; the entire difference is the single penny-fill window excluded from the adjusted series.</p>
+      <div class="chart-box">
+        <div id="chart"></div>
+        <div class="chart-legend">
+          <span><span class="swatch" style="background: var(--chart-line);"></span>Adjusted cumulative P/L (USD)</span>
+          <span>Start: Nov 22, 2026 · End: <b class="mono">+$3,898.85</b> on Dec 4</span>
+          <span>Raw Dec 4 endpoint: <b class="mono">+$5,416.81</b></span>
+        </div>
+      </div>
+
+      <!-- ============ PAPER CASH ============ -->
+      <h2>Paper cash reconciliation <span class="tag">PAPER</span></h2>
+      <p class="section-note">The bot's own simulated-cash ledger and the learning-log totals do not agree. Both figures are shown as reported; the gap is flagged, not smoothed over.</p>
+      <div class="cash-grid">
+        <div class="cash-cell">
+          <p class="label">Bot-reported sim cash</p>
+          <p class="amt">$3,268.64</p>
+          <p class="detail">From status.json. The bot's internal ledger shows cumulative P/L of $859.20 across 893 windows.</p>
+        </div>
+        <div class="cash-cell">
+          <p class="label">Re-anchored level</p>
+          <p class="amt">$4,898.85</p>
+          <p class="detail">$1,000 starting stake + adjusted cumulative P/L of $3,898.85, computed from learning.jsonl.</p>
+        </div>
+        <div class="cash-cell">
+          <p class="label">Gap</p>
+          <p class="amt neg">−$1,630.21</p>
+          <p class="detail">Bot-reported cash sits this far below the re-anchored level.</p>
+        </div>
+      </div>
+      <div class="alert">
+        <h3>Known sim-cash gap — unexplained, and it widened</h3>
+        <p>The bot-reported simulated cash of <b class="mono">$3,268.64</b> is <b class="mono">$1,630.21</b> below the re-anchored <b class="mono">$1,000 + adjusted P/L = $4,898.85</b> level. This is the known sim-cash gap: still unexplained, and it has widened. The bot's internal state ledger (cumulative $859.20 over 893 windows) also does not match the learning-log totals used everywhere else on this page.</p>
+      </div>
+
+      <!-- ============ EXIT QUALITY ============ -->
+      <h2>Exit quality vs holding to settlement <span class="tag">PAPER</span></h2>
+      <p class="section-note">What the bot's exits actually realized, against what the same legs would have returned if held to settlement. A positive delta means the exit rule added money.</p>
+
+      <div class="panel">
+        <h3>Today — Dec 4, 2026</h3>
+        <div class="tbl-wrap" style="border:none;">
+          <table class="mini-table">
+            <thead>
+              <tr><th>Exit rule</th><th class="num">Legs</th><th class="num">Realized</th><th class="num">If held</th><th class="num">Delta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="rule">take_profit</td><td class="num" data-label="Legs">58</td><td class="num pos" data-label="Realized">+$456.20</td><td class="num" data-label="If held">+$428.96</td><td class="num pos" data-label="Delta">+$27.24</td></tr>
+              <tr><td class="rule">stop_loss</td><td class="num" data-label="Legs">19</td><td class="num neg" data-label="Realized">−$151.04</td><td class="num" data-label="If held">−$257.01</td><td class="num pos" data-label="Delta">+$105.97</td></tr>
+              <tr><td class="rule">settlement</td><td class="num" data-label="Legs">1</td><td class="num neg" data-label="Realized">−$25.00</td><td class="num" data-label="If held">−$25.00</td><td class="num" data-label="Delta">$0.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Total</td><td class="num" data-label="Legs">78</td><td class="num pos" data-label="Realized">+$280.16</td><td class="num" data-label="If held">+$146.95</td><td class="num pos" data-label="Delta">+$133.21</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p style="margin-top:12px;">Stops earned their keep today: the 19 stopped legs lost $151.04 realized but would have lost $257.01 held — <b>stop-losses saved $105.97</b>. Overall, exits added <b>+$133.21</b> versus holding everything to settlement.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Mini era — adjusted (Nov 22 – Dec 4)</h3>
+        <div class="tbl-wrap" style="border:none;">
+          <table class="mini-table">
+            <thead>
+              <tr><th>Exit rule</th><th class="num">Legs</th><th class="num">Realized</th><th class="num">If held</th><th class="num">Delta</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="rule">take_profit</td><td class="num" data-label="Legs">626</td><td class="num pos" data-label="Realized">+$6,978.46</td><td class="num" data-label="If held">+$7,056.97</td><td class="num neg" data-label="Delta">−$78.51</td></tr>
+              <tr><td class="rule">stop_loss</td><td class="num" data-label="Legs">363</td><td class="num neg" data-label="Realized">−$3,109.39</td><td class="num" data-label="If held">−$3,984.29</td><td class="num pos" data-label="Delta">+$874.90</td></tr>
+              <tr><td class="rule">settlement</td><td class="num" data-label="Legs">12</td><td class="num pos" data-label="Realized">+$116.41</td><td class="num" data-label="If held">+$108.78</td><td class="num pos" data-label="Delta">+$7.63</td></tr>
+              <tr><td class="rule">force_close</td><td class="num" data-label="Legs">9</td><td class="num neg" data-label="Realized">−$86.62</td><td class="num" data-label="If held">+$24.09</td><td class="num neg" data-label="Delta">−$110.71</td></tr>
+              <tr><td class="rule">settlement_unknown_bot_down</td><td class="num" data-label="Legs">1</td><td class="num" data-label="Realized">$0.00</td><td class="num" data-label="If held">—</td><td class="num" data-label="Delta">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px;">Across the era, stop-losses are the big win (<b>+$874.90</b> vs holding), while take-profit exits slightly trail holding (<b>−$78.51</b>) and force-closes have cost <b>−$110.71</b>. The era also has <b>1 settlement-unknown window</b> — <code>btc-updown-15m-1795449600</code>, exit rule <code>settlement_unknown_bot_down</code>, booked at $0.00. There were no unbooked windows today.</p>
+      </div>
+
+      <!-- ============ CALIBRATION ============ -->
+      <h2>Calibration by fair-value band <span class="tag">PAPER</span></h2>
+      <p class="section-note">Predicted win rate vs realized win rate. The model remains <b>overconfident in both bands</b> — worst in the 0.85–0.90 band, where realized wins run about 16 points below prediction.</p>
+
+      <div class="panel">
+        <h3>Mini era — adjusted</h3>
+        <div class="cal-row">
+          <div class="cal-band">0.85 – 0.90<small>n = 484 legs</small></div>
+          <div class="bars">
+            <div class="bar-line"><span>Predicted</span><div class="bar-track"><div class="bar-fill pred" style="width:87.5%"></div></div><span class="bar-val">0.875</span></div>
+            <div class="bar-line"><span>Realized</span><div class="bar-track"><div class="bar-fill real" style="width:71.7%"></div></div><span class="bar-val">0.717</span></div>
+          </div>
+          <div class="cal-gap"><span class="gap-big">−15.9 pts</span><small>realized − predicted</small></div>
+        </div>
+        <div class="cal-row">
+          <div class="cal-band">0.90 +<small>n = 527 legs</small></div>
+          <div class="bars">
+            <div class="bar-line"><span>Predicted</span><div class="bar-track"><div class="bar-fill pred" style="width:92.4%"></div></div><span class="bar-val">0.924</span></div>
+            <div class="bar-line"><span>Realized</span><div class="bar-track"><div class="bar-fill real" style="width:82.9%"></div></div><span class="bar-val">0.829</span></div>
+          </div>
+          <div class="cal-gap"><span class="gap-big">−9.5 pts</span><small>realized − predicted</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Today — Dec 4, 2026</h3>
+        <div class="cal-row">
+          <div class="cal-band">0.85 – 0.90<small>n = 32 legs</small></div>
+          <div class="bars">
+            <div class="bar-line"><span>Predicted</span><div class="bar-track"><div class="bar-fill pred" style="width:87.6%"></div></div><span class="bar-val">0.876</span></div>
+            <div class="bar-line"><span>Realized</span><div class="bar-track"><div class="bar-fill real" style="width:71.9%"></div></div><span class="bar-val">0.719</span></div>
+          </div>
+          <div class="cal-gap"><span class="gap-big">−15.7 pts</span><small>realized − predicted</small></div>
+        </div>
+        <div class="cal-row">
+          <div class="cal-band">0.90 +<small>n = 46 legs</small></div>
+          <div class="bars">
+            <div class="bar-line"><span>Predicted</span><div class="bar-track"><div class="bar-fill pred" style="width:92.5%"></div></div><span class="bar-val">0.925</span></div>
+            <div class="bar-line"><span>Realized</span><div class="bar-track"><div class="bar-fill real" style="width:84.8%"></div></div><span class="bar-val">0.848</span></div>
+          </div>
+          <div class="cal-gap"><span class="gap-big">−7.7 pts</span><small>realized − predicted</small></div>
+        </div>
+      </div>
+
+      <!-- ============ KNOWN DISTORTIONS ============ -->
+      <h2>Known distortions</h2>
+      <div class="panel">
+        <h3>The penny-fill window — Nov 23</h3>
+        <p>Window <code>btc-updown-15m-1795441500</code> (Nov 23) contains one leg filled at a <b>$0.055 entry</b> off a stale book. That single window totals <b class="mono">+$1,517.95</b> raw — a fill quality no live book would have given. The <b>adjusted series excludes this entire window</b>, and that one window accounts for the whole raw-vs-adjusted gap: raw <b class="mono">+$5,416.81</b> vs adjusted <b class="mono">+$3,898.85</b>.</p>
+        <h3 style="margin-top:16px;">Ledger mismatch</h3>
+        <p>The bot's internal state ledger (cumulative $859.20, 893 windows) does not match the learning-log totals above. All figures on this page are computed from <code>learning.jsonl</code> postmortems, grouped by window slug (window start, Pacific Time). Mini-era figures cover the Mac mini era only, from Nov 22, 2026 17:00 PT — they are never merged with the closed VM series.</p>
+      </div>
+
+      <!-- ============ PER-WINDOW TABLE ============ -->
+      <h2>Today's per-window results — Dec 4 <span class="tag">PAPER</span></h2>
+      <p class="win-summary">
+        <span><span class="mono">72</span> windows traded</span>
+        <span><span class="mono">57</span> wins / <span class="mono">15</span> losses</span>
+        <span>Realized <span class="mono pos">+$280.16</span></span>
+        <span>If held <span class="mono">+$146.95</span></span>
+        <span>No unbooked or settlement-unknown windows today</span>
+      </p>
+      <p class="section-note">Times are window starts in Pacific Time. Full slug is <code>btc-updown-15m-&lt;suffix&gt;</code>. Legs read as SIDE @ entry price → leg P/L (exit rule).</p>
+      <div class="tbl-wrap">
+        <table class="win-table">
+          <thead>
+            <tr><th>Time (PT)</th><th>Slug suffix</th><th>Legs</th><th class="num">Window P/L</th><th class="num">Held P/L</th></tr>
+          </thead>
+          <tbody id="win-body"></tbody>
+          <tfoot>
+            <tr><td colspan="3">Day total — 72 windows, 78 legs</td><td class="num pos">+$280.16</td><td class="num">+$146.95</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <footer>
+        <p><b>PAPER / dry-run snapshot.</b> All figures are simulated. Data: Mac mini bot reports (status.json, state.json, learning.jsonl), pulled Dec 4, 2026 at ~22:53 PT. Mini era begins Nov 22, 2026, 17:00 PT; this page never merges mini-era figures with the closed VM series.</p>
+        <p>Era bookkeeping: 1 settlement-unknown window in the era (btc-updown-15m-1795449600, booked $0.00); no unbooked windows on Dec 4.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      /* ---------- equity curve (adjusted cumulative P/L) ---------- */
+      (function () {
+        var data = [
+          ["Nov 22", 457.36], ["Nov 23", 979.40], ["Nov 24", 1243.25],
+          ["Nov 25", 1540.52], ["Nov 26", 1769.10], ["Nov 27", 2036.76],
+          ["Nov 28", 2236.38], ["Nov 29", 2572.63], ["Nov 30", 2804.54],
+          ["Dec 1", 3024.00], ["Dec 2", 3235.67], ["Dec 3", 3618.70],
+          ["Dec 4", 3898.85]
+        ];
+        var W = 760, H = 300, padL = 58, padR = 16, padT = 18, padB = 34;
+        var iw = W - padL - padR, ih = H - padT - padB;
+        var max = 4000;
+        function x(i) { return padL + (iw * i) / (data.length - 1); }
+        function y(v) { return padT + ih - (ih * v) / max; }
+        var s = '';
+        s += '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Line chart of adjusted cumulative paper P/L rising from $457.36 on Nov 22 to $3,898.85 on Dec 4, 2026">';
+        /* gridlines + y labels */
+        for (var g = 0; g <= 4000; g += 1000) {
+          s += '<line x1="' + padL + '" y1="' + y(g) + '" x2="' + (W - padR) + '" y2="' + y(g) + '" stroke="var(--grid)" stroke-width="1"/>';
+          s += '<text x="' + (padL - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">$' + (g / 1000) + 'k</text>';
+        }
+        /* area + line */
+        var pts = data.map(function (d, i) { return x(i).toFixed(1) + ',' + y(d[1]).toFixed(1); }).join(' ');
+        s += '<polygon points="' + padL + ',' + y(0) + ' ' + pts + ' ' + x(data.length - 1) + ',' + y(0) + '" fill="var(--chart-fill)"/>';
+        s += '<polyline points="' + pts + '" fill="none" stroke="var(--chart-line)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+        /* points + x labels */
+        data.forEach(function (d, i) {
+          s += '<circle cx="' + x(i) + '" cy="' + y(d[1]) + '" r="3.2" fill="var(--surface)" stroke="var(--chart-line)" stroke-width="2"><title>' + d[0] + ': $' + d[1].toFixed(2) + '</title></circle>';
+          if (i % 2 === 0 || i === data.length - 1) {
+            s += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace">' + d[0] + '</text>';
+          }
+        });
+        /* end label */
+        var last = data[data.length - 1];
+        s += '<text x="' + (x(data.length - 1) - 4) + '" y="' + (y(last[1]) - 12) + '" text-anchor="end" font-size="13" font-weight="700" fill="var(--chart-line)" font-family="IBM Plex Mono, monospace">+$3,898.85</text>';
+        s += '</svg>';
+        document.getElementById('chart').innerHTML = s;
+      })();
+
+      /* ---------- per-window table ---------- */
+      (function () {
+        /* [time, suffix, legs("SIDE@entry:pnl(rule)" joined by " / "), window pnl, held pnl] */
+        var rows = [
+          ["00:00","1796371200","DOWN@0.74:-12.50(stop_loss)",-12.50,8.78],
+          ["00:15","1796372100","DOWN@0.669:11.77(take_profit)",11.77,12.53],
+          ["00:30","1796373000","UP@0.77:6.49(take_profit)",6.49,7.47],
+          ["00:45","1796373900","DOWN@0.68:-6.25(stop_loss) / UP@0.74:8.11(take_profit)",1.86,-16.21],
+          ["01:00","1796374800","DOWN@0.6:15.83(take_profit)",15.83,16.66],
+          ["01:15","1796375700","UP@0.67:-18.28(stop_loss)",-18.28,-25.00],
+          ["01:30","1796376600","UP@0.58:-25.00(settlement)",-25.00,-25.00],
+          ["01:45","1796377500","DOWN@0.8:5.62(take_profit)",5.62,6.25],
+          ["02:00","1796378400","UP@0.69:-10.85(stop_loss)",-10.85,-25.00],
+          ["02:15","1796379300","UP@0.68:11.03(take_profit)",11.03,11.76],
+          ["02:30","1796380200","DOWN@0.67:11.57(take_profit)",11.57,12.31],
+          ["02:45","1796381100","DOWN@0.72:9.03(take_profit)",9.03,9.72],
+          ["03:00","1796382000","DOWN@0.72:-11.09(stop_loss)",-11.09,-25.00],
+          ["03:15","1796382900","DOWN@0.56:-7.59(stop_loss) / UP@0.76:-5.92(stop_loss)",-13.51,-5.35],
+          ["03:30","1796383800","UP@0.63:13.89(take_profit)",13.89,14.68],
+          ["03:45","1796384700","DOWN@0.7:10.00(take_profit)",10.00,10.71],
+          ["04:00","1796385600","UP@0.67:-8.82(stop_loss)",-8.82,12.13],
+          ["04:15","1796386500","UP@0.64:13.28(take_profit)",13.28,14.06],
+          ["04:30","1796387400","DOWN@0.777:-7.05(stop_loss)",-7.05,-25.23],
+          ["04:45","1796388300","DOWN@0.83:4.22(take_profit)",4.22,5.12],
+          ["05:00","1796389200","DOWN@0.83:4.82(take_profit)",4.82,5.12],
+          ["05:30","1796391000","UP@0.68:10.66(take_profit)",10.66,11.76],
+          ["05:45","1796391900","DOWN@0.679:-3.31(stop_loss)",-3.31,11.98],
+          ["06:00","1796392800","UP@0.68:11.58(take_profit)",11.58,-25.36],
+          ["06:15","1796393700","UP@0.36:-20.14(stop_loss)",-20.14,-25.00],
+          ["06:30","1796394600","UP@0.78:-8.65(stop_loss) / DOWN@0.59:16.95(take_profit)",8.29,-7.63],
+          ["06:45","1796395500","DOWN@0.72:-2.78(stop_loss) / UP@0.668:7.51(take_profit)",4.73,-17.01],
+          ["07:00","1796396400","UP@0.53:-3.77(stop_loss) / DOWN@0.82:4.57(take_profit)",0.80,-19.51],
+          ["07:15","1796397300","DOWN@0.594:15.92(take_profit)",15.92,17.19],
+          ["07:30","1796398200","UP@0.65:13.08(take_profit)",13.08,13.46],
+          ["07:45","1796399100","DOWN@0.66:-10.60(stop_loss) / UP@0.72:9.03(take_profit)",-1.58,-12.12],
+          ["08:00","1796400000","UP@0.6:16.25(take_profit)",16.25,16.66],
+          ["08:15","1796400900","DOWN@0.65:12.69(take_profit)",12.69,13.46],
+          ["08:30","1796401800","DOWN@0.91:1.65(take_profit)",1.65,2.47],
+          ["08:45","1796402700","UP@0.76:6.91(take_profit)",6.91,7.89],
+          ["09:00","1796403600","DOWN@0.92:-2.45(stop_loss)",-2.45,-25.00],
+          ["09:15","1796404500","DOWN@0.9:2.22(take_profit)",2.22,2.78],
+          ["09:30","1796405400","DOWN@0.81:5.55(take_profit)",5.55,5.86],
+          ["10:00","1796407200","DOWN@0.9:-0.28(stop_loss)",-0.28,2.78],
+          ["11:00","1796410800","UP@0.88:2.56(take_profit)",2.56,3.41],
+          ["11:15","1796411700","DOWN@0.93:1.08(take_profit)",1.08,1.88],
+          ["11:30","1796412600","DOWN@0.89:2.25(take_profit)",2.25,3.09],
+          ["11:45","1796413500","DOWN@0.74:8.45(take_profit)",8.45,8.78],
+          ["12:00","1796414400","DOWN@0.66:11.74(take_profit)",11.74,12.88],
+          ["12:15","1796415300","DOWN@0.69:10.14(take_profit)",10.14,11.23],
+          ["12:30","1796416200","UP@0.93:1.08(take_profit)",1.08,1.88],
+          ["12:45","1796417100","UP@0.69:10.14(take_profit)",10.14,11.23],
+          ["13:00","1796418000","DOWN@0.74:8.11(take_profit)",8.11,8.78],
+          ["13:15","1796418900","UP@0.72:-7.99(stop_loss)",-7.99,-25.00],
+          ["13:30","1796419800","UP@0.87:3.16(take_profit)",3.16,3.73],
+          ["13:45","1796420700","DOWN@0.83:3.92(take_profit)",3.92,5.12],
+          ["14:00","1796421600","UP@0.79:5.70(take_profit)",5.70,6.64],
+          ["14:15","1796422500","DOWN@0.92:1.36(take_profit)",1.36,2.17],
+          ["14:30","1796423400","DOWN@0.92:1.63(take_profit)",1.63,2.17],
+          ["15:45","1796427900","DOWN@0.68:10.66(take_profit)",10.66,11.76],
+          ["16:00","1796428800","DOWN@0.852:3.48(take_profit)",3.48,4.37],
+          ["16:15","1796429700","UP@0.86:3.20(take_profit)",3.20,4.07],
+          ["17:00","1796432400","UP@0.91:1.92(take_profit)",1.92,2.47],
+          ["17:15","1796433300","DOWN@0.73:8.22(take_profit)",8.22,9.24],
+          ["17:30","1796434200","DOWN@0.72:9.03(take_profit)",9.03,9.72],
+          ["17:45","1796435100","DOWN@0.77:6.49(take_profit)",6.49,7.47],
+          ["18:00","1796436000","UP@0.83:4.52(take_profit)",4.52,5.12],
+          ["18:15","1796436900","DOWN@0.73:8.56(take_profit)",8.56,9.24],
+          ["18:45","1796438700","UP@0.727:8.43(take_profit)",8.43,9.47],
+          ["19:15","1796440500","UP@0.71:9.51(take_profit)",9.51,10.21],
+          ["20:00","1796443200","UP@0.73:8.56(take_profit)",8.56,9.24],
+          ["20:15","1796444100","DOWN@0.92:-2.72(stop_loss)",-2.72,-25.00],
+          ["20:30","1796445000","DOWN@0.68:11.03(take_profit)",11.03,11.76],
+          ["21:00","1796446800","UP@0.55:19.09(take_profit)",19.09,20.45],
+          ["21:15","1796447700","UP@0.81:4.94(take_profit)",4.94,5.86],
+          ["22:00","1796450400","UP@0.82:4.57(take_profit)",4.57,5.49],
+          ["22:30","1796452200","DOWN@0.9:2.50(take_profit)",2.50,2.78]
+        ];
+        function fmt(v) {
+          var s = Math.abs(v).toFixed(2);
+          return (v > 0 ? "+$" : v < 0 ? "−$" : "$") + s;
+        }
+        function cls(v) { return v > 0 ? "pos" : v < 0 ? "neg" : ""; }
+        function legHtml(legStr) {
+          return legStr.split(" / ").map(function (leg) {
+            var m = leg.match(/^(UP|DOWN)@([\d.]+):(-?[\d.]+)\((.+)\)$/);
+            if (!m) return '<span class="leg">' + leg + '</span>';
+            var sideCls = m[1] === "UP" ? "side-up" : "side-down";
+            var pnl = parseFloat(m[3]);
+            return '<span class="leg"><span class="' + sideCls + '">' + m[1] + '</span> @ ' + m[2] +
+              ' → <span class="' + cls(pnl) + '">' + fmt(pnl) + '</span> <span class="exit">(' + m[4] + ')</span></span>';
+          }).join("");
+        }
+        var html = rows.map(function (r) {
+          return "<tr>" +
+            '<td class="time">' + r[0] + "</td>" +
+            '<td class="slug">' + r[1] + "</td>" +
+            "<td>" + legHtml(r[2]) + "</td>" +
+            '<td class="num ' + cls(r[3]) + '" data-label="P/L">' + fmt(r[3]) + "</td>" +
+            '<td class="num" data-label="Held">' + fmt(r[4]) + "</td>" +
+            "</tr>";
+        }).join("");
+        document.getElementById("win-body").innerHTML = html;
+      })();
+    </script>
+  </body>
+</html>

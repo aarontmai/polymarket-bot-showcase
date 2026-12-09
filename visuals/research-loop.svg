@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="system-ui,'Segoe UI',Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="500" fill="#ffffff"/>
+  <text x="20" y="38" font-size="21" font-weight="600" fill="#14181c">Research Loop — How Strategy Changes Earn Promotion</text>
+  <text x="20" y="60" font-size="12.5" fill="#7a858f">A 6-hour cycle: manager / researcher split, pre-registered bars, and no change reaches the bot without evidence</text>
+
+  <!-- cycle boxes -->
+  <g font-size="13" fill="#14181c">
+    <rect x="20" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
+    <text x="104" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">1 · OBSERVE</text>
+    <text x="104" y="146" text-anchor="middle" font-size="12">Recorder data</text>
+    <text x="104" y="164" text-anchor="middle" font-size="12">Postmortems</text>
+    <text x="104" y="182" text-anchor="middle" font-size="12">Venue-final labels</text>
+
+    <rect x="224" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
+    <text x="308" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">2 · HYPOTHESIZE</text>
+    <text x="308" y="146" text-anchor="middle" font-size="12">Registry entry</text>
+    <text x="308" y="164" text-anchor="middle" font-size="12">Compass line declared</text>
+    <text x="308" y="182" text-anchor="middle" font-size="12">Pass bar + kill criterion</text>
+
+    <rect x="428" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
+    <text x="512" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">3 · SHADOW</text>
+    <text x="512" y="146" text-anchor="middle" font-size="12">Built off the live path</text>
+    <text x="512" y="164" text-anchor="middle" font-size="12">Zero orders placed</text>
+    <text x="512" y="182" text-anchor="middle" font-size="12">Forward accrual</text>
+
+    <rect x="632" y="96" width="168" height="104" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
+    <text x="716" y="122" text-anchor="middle" font-weight="700" fill="#2f5d8a">4 · EVALUATE</text>
+    <text x="716" y="146" text-anchor="middle" font-size="12">Holdout sample</text>
+    <text x="716" y="164" text-anchor="middle" font-size="12">Realistic fills</text>
+    <text x="716" y="182" text-anchor="middle" font-size="12">EV / trade after fees · 95% CI</text>
+
+    <polygon points="884,88 972,148 884,208 796,148" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.5"/>
+    <text x="884" y="142" text-anchor="middle" font-weight="600" font-size="12.5">CI bottom</text>
+    <text x="884" y="160" text-anchor="middle" font-weight="600" font-size="12.5">&gt; 0 ?</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="2" fill="none">
+    <path d="M188,148 L224,148" marker-end="url(#arr)"/>
+    <path d="M392,148 L428,148" marker-end="url(#arr)"/>
+    <path d="M596,148 L632,148" marker-end="url(#arr)"/>
+    <path d="M800,148 L796,148" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- outcomes -->
+  <g font-size="13" fill="#14181c">
+    <rect x="700" y="248" width="280" height="64" rx="8" fill="#eaf4ee" stroke="#2e7a4e"/>
+    <text x="840" y="274" text-anchor="middle" font-weight="700" fill="#2e7a4e">PROMOTE</text>
+    <text x="840" y="294" text-anchor="middle" font-size="12">Pull request → operator merges → rolling refits</text>
+
+    <rect x="380" y="248" width="280" height="64" rx="8" fill="#f9ecec" stroke="#b03a3a"/>
+    <text x="520" y="274" text-anchor="middle" font-weight="700" fill="#b03a3a">KILL OR ITERATE</text>
+    <text x="520" y="294" text-anchor="middle" font-size="12">Verdict logged with the evidence — dead ends stay dead</text>
+  </g>
+  <g stroke="#2f5d8a" stroke-width="2" fill="none">
+    <path d="M884,208 L884,248" marker-end="url(#arr)"/>
+    <path d="M830,148 L700,148" stroke="none"/>
+    <path d="M796,160 Q700,230 640,248" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="11.5" font-weight="600">
+    <text x="894" y="232" fill="#2e7a4e">YES</text>
+    <text x="726" y="216" fill="#b03a3a">NO</text>
+  </g>
+
+  <!-- return loop -->
+  <g stroke="#2f5d8a" stroke-width="2" fill="none">
+    <path d="M520,312 L520,352 L104,352 L104,200" marker-end="url(#arr)"/>
+    <path d="M840,312 L840,376 L104,376" stroke-dasharray="5,4"/>
+  </g>
+  <text x="300" y="344" font-size="12" fill="#4a545e">Every outcome feeds the next observation cycle</text>
+
+  <!-- governance strip -->
+  <rect x="20" y="408" width="960" height="64" rx="8" fill="#eef1f3" stroke="#c9d1d7"/>
+  <text x="36" y="434" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2f5d8a">GOVERNANCE</text>
+  <text x="36" y="456" font-size="12.5" fill="#14181c">Money decisions — sizing, caps, live status — stay with the operator · Results are labeled UNVERIFIED until they rest on realistic fills · Settled decisions are never re-litigated by the loop</text>
+</svg>

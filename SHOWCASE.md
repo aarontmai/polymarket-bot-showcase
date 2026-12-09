@@ -41,5 +41,5 @@ date-sensitive recorder test, documented in the repo).
 ## Running it
 
 Defaults to `DRY_RUN=true` (full pipeline, simulated orders against the live
-book). See `README.md` for the full architecture and operations notes, and
+book). See `TECHNICAL.md` for the full architecture and operations notes, and
 `.env.example` for configuration.

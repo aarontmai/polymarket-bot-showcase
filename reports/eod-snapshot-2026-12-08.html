@@ -1,0 +1,556 @@
+<!doctype html>
+<!-- Showcase edition (2026-12-09): prepared for portfolio review. Paper-era figures are as reported. Live dollar figures are illustrative (uniformly scaled, relationships preserved); account balances are illustrative; material concerning account activity outside the bot has been removed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Polymarket Bot — EOD Snapshot Dec 8, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f7f8f9; --surface:#ffffff; --surface2:#eef1f3;
+    --ink:#14181c; --ink2:#4a545e; --ink3:#7a858f;
+    --line:#dde2e6; --line2:#c9d1d7;
+    --accent:#2f5d8a; --accent-soft:#e6eef5;
+    --pos:#2e7a4e; --neg:#b03a3a; --neg-soft:#f9ecec; --pos-soft:#eaf4ee;
+    --warn:#8a6d1b; --warn-soft:#f7f0d8;
+    --live:#b03a3a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101315; --surface:#181c1f; --surface2:#21262a;
+      --ink:#e8ecee; --ink2:#a8b2ba; --ink3:#7d8891;
+      --line:#2b3237; --line2:#3a4248;
+      --accent:#7fb0dd; --accent-soft:#1e2e3f;
+      --pos:#5cb885; --neg:#e07a7a; --neg-soft:#332021; --pos-soft:#1d2c23;
+      --warn:#d4b85a; --warn-soft:#2e2a18;
+      --live:#e07a7a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;line-height:1.55}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .pos{color:var(--pos)} .neg{color:var(--neg)}
+  main{max-width:920px;margin:0 auto;padding:0 20px 56px}
+
+  /* LIVE banner */
+  .live-banner{margin:20px 0 0;border:1px solid var(--live);background:var(--neg-soft);border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+  .live-dot{width:9px;height:9px;border-radius:50%;background:var(--live);flex:none}
+  .live-banner strong{font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;font-size:13px;color:var(--live)}
+  .live-banner span{font-size:13px;color:var(--ink2)}
+
+  .meta{margin-top:22px;font-size:12.5px;color:var(--ink3);display:flex;flex-wrap:wrap;gap:4px 16px}
+  .meta .mono{font-size:12.5px}
+  h1{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:clamp(26px,4.6vw,38px);line-height:1.22;margin:10px 0 0;letter-spacing:-.01em}
+  h1 .neg{white-space:nowrap}
+  .dek{margin:14px 0 0;font-size:16px;line-height:1.6;color:var(--ink2);max-width:68ch}
+  .dek strong{color:var(--ink);font-weight:600}
+
+  h2{font-family:"IBM Plex Serif",serif;font-size:20px;font-weight:600;margin:0 0 4px}
+  h3{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+  section{margin-top:36px}
+  .sec-note{font-size:13.5px;color:var(--ink2);margin:0 0 12px;max-width:70ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+
+  /* Verdict */
+  .verdict{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;margin-top:28px}
+  .verdict>div{padding:16px 18px}
+  .verdict>div+div{border-left:1px solid var(--line)}
+  .verdict h3{margin-bottom:6px}
+  .verdict p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+  .verdict p strong{color:var(--ink);font-weight:600}
+  .verdict .risk h3{color:var(--neg)}
+
+  /* KPI strip */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .kpi .label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);line-height:1.35;min-height:2.6em}
+  .kpi .value{font-family:"IBM Plex Mono",monospace;font-size:clamp(20px,3.4vw,27px);font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:12px;color:var(--ink2);margin-top:2px}
+
+  /* Tables */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th,td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600;background:var(--surface2)}
+  tbody tr:last-child td{border-bottom:none}
+  tr.total td{font-weight:600;background:var(--surface2)}
+  td.num,th.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+  .scope-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+  .scope-label:first-of-type{margin-top:4px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat-list{margin:0;padding:0;list-style:none}
+  .stat-list li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .stat-list li:last-child{border-bottom:none}
+  .stat-list .k{color:var(--ink2)}
+  .stat-list .v{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+  /* Chart */
+  .chart-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 18px 10px}
+  .chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+  .chart-readout{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink2);min-height:1.5em;font-variant-numeric:tabular-nums}
+  .chart-readout strong{color:var(--ink)}
+  svg.chart{width:100%;height:auto;display:block}
+  .chart-pt{cursor:pointer}
+  .chart-pt:focus{outline:2px solid var(--accent);outline-offset:2px}
+  .axis-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--ink3)}
+  .grid-line{stroke:var(--line);stroke-width:1}
+  .curve-line{fill:none;stroke:var(--accent);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+  .curve-area{fill:var(--accent);opacity:.08}
+  .pt-dot{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+  .pt-dot.active{fill:var(--accent)}
+
+  /* Evidence */
+  .ev-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ev-row:last-child{border-bottom:none}
+  .ev-row .body{flex:1;min-width:0}
+  .ev-row p{margin:2px 0 0;font-size:13.5px;color:var(--ink2)}
+  .ev-row p strong{color:var(--ink)}
+  .tag{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:3px 8px;border-radius:99px;height:fit-content;margin-top:2px}
+  .tag-unv{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+  .tag-ok{background:var(--pos-soft);color:var(--pos);border:1px solid var(--pos)}
+  .tag-zero{background:var(--surface2);color:var(--ink2);border:1px solid var(--line2)}
+  .ci{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+  .ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ok-pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:1px 7px;border-radius:99px;background:var(--pos-soft);color:var(--pos);border:1px solid var(--pos)}
+  .warn-pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:1px 7px;border-radius:99px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+
+  .smallprint{font-size:12.5px;color:var(--ink2);line-height:1.6}
+  .smallprint ol{margin:8px 0 0;padding-left:20px}
+  .smallprint li{margin-bottom:6px}
+  .smallprint .mono{font-size:12px}
+
+  details.log{border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  details.log summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;gap:10px}
+  details.log summary .count{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:12.5px;color:var(--ink3)}
+  details.log .inner{padding:0 18px 14px}
+  details.log table{min-width:420px}
+
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.6}
+
+  @media (max-width:680px){
+    .verdict{grid-template-columns:1fr}
+    .verdict>div+div{border-left:none;border-top:1px solid var(--line)}
+    .kpis{grid-template-columns:1fr 1fr}
+    .two-col,.ops-grid{grid-template-columns:1fr}
+    main{padding:0 14px 48px}
+    table{min-width:0;font-size:12.5px}
+    details.log table{min-width:0}
+    th,td{padding:7px 8px}
+    td.num,th.num{font-size:12px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <div class="live-banner" role="status">
+    <span class="live-dot" aria-hidden="true"></span>
+    <strong>LIVE</strong>
+    <span>Bot is trading live on Polymarket US — status.json at 22:53 PT showed mode “live”. Paper and live figures are never blended.</span>
+  </div>
+
+  <div class="meta">
+    <span>Polymarket US · 15-minute BTC bot · Mac mini</span>
+    <span class="mono">Tuesday, December 8, 2026 · America/Los_Angeles</span>
+    <span class="mono">End-of-day snapshot · Template v1.0</span>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink3);margin:10px 0 0">Showcase edition — live dollar figures are illustrative (scaled); counts, rates, and paper-era figures are as reported.</p>
+
+  <h1>First full live day finished essentially flat — <span class="neg">−$3.96</span> on 31 windows</h1>
+  <p class="dek">The day itself was a wash. The findings are underneath it: the <strong>0.85–0.90 calibration band gapped −21.0 points</strong> (predicted 0.877, realized 0.667), and the venue budget counter is contaminated by <strong>unattributed activity on this shared account</strong> that is excluded from bot P/L. Bot P/L throughout this snapshot is the bot’s own learning ledger.</p>
+
+  <div class="verdict" aria-label="Executive verdict">
+    <div>
+      <h3>What worked</h3>
+      <p>Stops added <strong class="mono pos">+$29.16</strong> vs holding today. Exits overall beat holding by <strong class="mono pos">+$21.14</strong> — realized <span class="mono">−$3.96</span> vs held-to-settlement <span class="mono">−$25.10</span> — and the afternoon recovered from an intraday trough.</p>
+    </div>
+    <div>
+      <h3>What to watch</h3>
+      <p>Take-profits gave back <strong class="mono neg">−$7.66</strong> vs holding. Entries went quiet for long stretches: only <span class="mono">31 of 96</span> windows traded, with no trades <span class="mono">12:30–15:45 PT</span> or after <span class="mono">21:15 PT</span>.</p>
+    </div>
+    <div class="risk">
+      <h3>Binding risk</h3>
+      <p><strong>Calibration.</strong> The model overstates win probability in the bands it trades — live just as in paper. Per-leg EV is statistically indistinguishable from zero so far.</p>
+    </div>
+  </div>
+
+  <div class="kpis" aria-label="Key figures">
+    <div class="kpi">
+      <div class="label">Day P/L — Live, bot ledger</div>
+      <div class="value neg">−$3.96</div>
+      <div class="sub">31 windows · 35 legs</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Live segment cumulative</div>
+      <div class="value neg">−$39.51</div>
+      <div class="sub">Since the Dec 7 flip · 36 windows</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Windows traded</div>
+      <div class="value">31 <span style="font-size:.55em;color:var(--ink3)">of 96</span></div>
+      <div class="sub">16W / 13L / 2 flat</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Max drawdown — day</div>
+      <div class="value neg">−$67.08</div>
+      <div class="sub">Peak-to-trough, window-ordered</div>
+    </div>
+  </div>
+
+  <!-- LIVE TODAY -->
+  <section aria-labelledby="live-h">
+    <h2 id="live-h">Live — today, Dec 8</h2>
+    <p class="sec-note">Bot’s own learning ledger, fill_basis = live, by window start (PT). Stakes <span class="mono">$550.61</span> across 35 legs; ROI <span class="mono">−0.7%</span>. Intraday path: cumulative peaked at <span class="mono">+$40.33</span> after 04:45, fell to a <span class="mono">−$26.75</span> cumulative low after 10:00 — a peak-to-trough drawdown of <span class="mono">−$67.08</span> — then recovered to <span class="mono">−$3.96</span> by the close of the snapshot window; last trade <span class="mono">21:15 PT</span>.</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Live segment since the flip</h3>
+        <ul class="stat-list">
+          <li><span class="k">Dec 7 evening (5 windows, restated*)</span><span class="v neg">−$35.55</span></li>
+          <li><span class="k">Dec 8 (31 windows)</span><span class="v neg">−$3.96</span></li>
+          <li><span class="k"><strong>Segment cumulative (36 windows)</strong></span><span class="v neg"><strong>−$39.51</strong></span></li>
+          <li><span class="k">All live legs ever (42 legs, 37 windows)</span><span class="v neg">−$31.30</span></li>
+          <li><span class="k">Isolated live leg, Nov 23 (pre-segment)</span><span class="v pos">+$8.22</span></li>
+        </ul>
+        <p style="font-size:12.5px;color:var(--ink2);margin:10px 0 0">*Restated after the Dec 8 bookings fix completed the stuck windows. The <span class="mono">$1,000</span> live training-budget stop has <strong>not</strong> triggered on bot-attributed P/L.</p>
+      </div>
+      <div class="card">
+        <h3>Session shape</h3>
+        <ul class="stat-list">
+          <li><span class="k">Windows traded</span><span class="v">31 of 96</span></li>
+          <li><span class="k">Record</span><span class="v">16W / 13L / 2 flat</span></li>
+          <li><span class="k">Legs</span><span class="v">35</span></li>
+          <li><span class="k">Stakes</span><span class="v">$550.61</span></li>
+          <li><span class="k">ROI</span><span class="v neg">−0.7%</span></li>
+          <li><span class="k">Quiet stretches</span><span class="v">12:30–15:45 · after 21:15</span></li>
+          <li><span class="k">Unbooked legs today</span><span class="v">0</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:14px">
+      <div class="chart-head">
+        <h3 style="margin:0">Cumulative P/L — live, Dec 8 · window-ordered</h3>
+        <span class="chart-readout" id="liveReadout">Final window: <strong>21:15 · −$3.96 day total</strong> — tap a point</span>
+      </div>
+      <svg class="chart" id="liveChart" viewBox="0 0 860 280" role="img" aria-label="Line chart of live Dec 8 cumulative P/L by window: rises to a +$40.33 peak after the 04:45 window, falls to a −$26.75 cumulative low after 10:00 (peak-to-trough drawdown −$67.08), and recovers to end the day at −$3.96"></svg>
+      <p style="font-size:12px;color:var(--ink3);margin:2px 0 8px">Live only — cumulative sum of the day’s per-window P/L from the log below (window figures rounded to cents; ledger day total −$3.96). Peak +$40.33 after 04:45; max drawdown −$67.08 is peak-to-trough. This curve is separate from the closed paper-era curve further down.</p>
+    </div>
+  </section>
+
+  <!-- EXIT QUALITY -->
+  <section aria-labelledby="exit-h">
+    <h2 id="exit-h">Exit quality</h2>
+    <p class="sec-note">Realized P/L vs holding each leg to settlement. Positive delta means the exit helped.</p>
+
+    <p class="scope-label">Live — today</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Exit</th><th class="num">n</th><th class="num">Realized</th><th class="num">Held</th><th class="num">Delta</th></tr></thead>
+      <tbody>
+        <tr><td>Take profit</td><td class="num">18</td><td class="num pos">+$97.07</td><td class="num pos">+$104.73</td><td class="num neg">−$7.66</td></tr>
+        <tr><td>Stop loss</td><td class="num">16</td><td class="num neg">−$101.03</td><td class="num neg">−$130.19</td><td class="num pos">+$29.16</td></tr>
+        <tr><td>C1 refresh exit</td><td class="num">1</td><td class="num">$0.00</td><td class="num pos">+$0.36</td><td class="num neg">−$0.36</td></tr>
+        <tr class="total"><td>Total</td><td class="num">35</td><td class="num neg">−$3.96</td><td class="num neg">−$25.10</td><td class="num pos">+$21.14</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="scope-label">Live era — all live legs</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Exit</th><th class="num">n</th><th class="num">Delta vs held</th></tr></thead>
+      <tbody>
+        <tr><td>Take profit</td><td class="num">20</td><td class="num neg">−$8.89</td></tr>
+        <tr><td>Stop loss</td><td class="num">19</td><td class="num pos">+$41.43</td></tr>
+        <tr><td>Settlement</td><td class="num">2</td><td class="num neg">−$0.73</td></tr>
+        <tr><td>C1 refresh exit</td><td class="num">1</td><td class="num neg">−$0.36</td></tr>
+        <tr class="total"><td>Total</td><td class="num">42</td><td class="num pos">+$31.45</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="scope-label">Paper era — adjusted, for reference</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Exit</th><th class="num">Delta vs held</th></tr></thead>
+      <tbody>
+        <tr><td>Stop loss</td><td class="num pos">+$1,143.74</td></tr>
+        <tr><td>Take profit</td><td class="num pos">+$44.35</td></tr>
+        <tr><td>Settlement</td><td class="num pos">+$8.12</td></tr>
+        <tr><td>Force close</td><td class="num neg">−$118.09</td></tr>
+        <tr class="total"><td>Total</td><td class="num pos">+$1,078.12</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- CALIBRATION -->
+  <section aria-labelledby="cal-h">
+    <h2 id="cal-h">Calibration by fair-value band</h2>
+    <p class="sec-note">Predicted vs realized win rate. A negative gap means the model overstates its edge — in every scope, in both bands.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Scope · band</th><th class="num">n</th><th class="num">Predicted</th><th class="num">Realized</th><th class="num">Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Live today · 0.85–0.90</td><td class="num">24</td><td class="num">0.877</td><td class="num">0.667</td><td class="num neg">−21.0 pts</td></tr>
+        <tr><td>Live today · 0.90+</td><td class="num">11</td><td class="num">0.926</td><td class="num">0.818</td><td class="num neg">−10.8 pts</td></tr>
+        <tr><td>Live era · 0.85–0.90</td><td class="num">29</td><td class="num">0.876</td><td class="num">0.621</td><td class="num neg">−25.6 pts</td></tr>
+        <tr><td>Live era · 0.90+</td><td class="num">13</td><td class="num">0.926</td><td class="num">0.846</td><td class="num neg">−8.0 pts</td></tr>
+        <tr><td>Paper era (adj.) · 0.85–0.90</td><td class="num">618</td><td class="num">0.875</td><td class="num">0.720</td><td class="num neg">−15.5 pts</td></tr>
+        <tr><td>Paper era (adj.) · 0.90+</td><td class="num">631</td><td class="num">0.924</td><td class="num">0.819</td><td class="num neg">−10.4 pts</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- EVIDENCE QUALITY -->
+  <section aria-labelledby="ev-h">
+    <h2 id="ev-h">Evidence quality</h2>
+    <p class="sec-note">Per-leg expected value with 95% confidence intervals, and the basis each figure rests on. Anything that cannot be tied to the bot’s ledger is labeled Unverified and kept out of bot P/L.</p>
+    <div class="card" style="padding-top:6px;padding-bottom:6px">
+      <div class="ev-row">
+        <span class="tag tag-zero">CI INCLUDES 0</span>
+        <div class="body">
+          <strong>Live today — per-leg EV <span class="ci neg">−$0.12</span></strong>
+          <p>95% CI <span class="ci">[−$2.30, +$2.07]</span>, n = 35 legs. The interval includes zero — <strong>no live edge is established.</strong></p>
+        </div>
+      </div>
+      <div class="ev-row">
+        <span class="tag tag-zero">CI INCLUDES 0</span>
+        <div class="body">
+          <strong>Live era — per-leg EV <span class="ci neg">−$0.75</span></strong>
+          <p>95% CI <span class="ci">[−$3.01, +$1.52]</span>, n = 42 legs. Also indistinguishable from zero.</p>
+        </div>
+      </div>
+      <div class="ev-row">
+        <span class="tag tag-ok">PAPER BASIS</span>
+        <div class="body">
+          <strong>Paper era, adjusted — per-leg EV <span class="ci pos">+$3.68</span></strong>
+          <p>95% CI <span class="ci">[+$2.90, +$4.46]</span>, n = 1,249 legs. Paper basis only — it does not transfer to live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPER ERA + CURVE -->
+  <section aria-labelledby="paper-h">
+    <h2 id="paper-h">Paper era — final, closed</h2>
+    <p class="sec-note">No paper trades on Dec 8; the bot has been live since Dec 7. Raw and adjusted figures are always shown side by side — adjusted excludes the penny-fill window (see Known distortions).</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Paper era</th><th class="num">Raw</th><th class="num">Adjusted</th></tr></thead>
+      <tbody>
+        <tr><td>Cumulative P/L</td><td class="num pos">+$6,113.57</td><td class="num pos">+$4,595.61</td></tr>
+        <tr><td>Windows</td><td class="num">1,146</td><td class="num">1,145</td></tr>
+        <tr><td>Wins</td><td class="num">782</td><td class="num">781</td></tr>
+        <tr><td>Paper cash (re-anchored $1,000 + P/L, Nov 23)</td><td class="num">$7,113.57</td><td class="num">$5,595.61</td></tr>
+        <tr><td>Era max drawdown</td><td class="num">—</td><td class="num neg">−$195.63</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="chart-card" style="margin-top:14px">
+      <div class="chart-head">
+        <h3 style="margin:0">Cumulative P/L — paper era, adjusted · closed Dec 7</h3>
+        <span class="chart-readout" id="chartReadout">Final: <strong>Dec 7 · +$4,595.61</strong> — tap a point</span>
+      </div>
+      <svg class="chart" id="chart" viewBox="0 0 860 300" role="img" aria-label="Line chart of paper era adjusted cumulative P/L by day, rising from $457.36 on Nov 22 to $4,595.61 on Dec 7"></svg>
+      <p style="font-size:12px;color:var(--ink3);margin:2px 0 8px">Paper era only (adjusted series, cumulative P/L by PT day). Live figures are not added to this curve.</p>
+    </div>
+  </section>
+
+  <!-- OPERATIONS -->
+  <section aria-labelledby="ops-h">
+    <h2 id="ops-h">Operations &amp; blindness</h2>
+    <p class="sec-note">From status.json at 22:53 PT.</p>
+    <div class="ops-grid">
+      <div class="card">
+        <h3>Watchdog &amp; feeds</h3>
+        <ul class="stat-list">
+          <li><span class="k">Watchdog — window_open</span><span class="v"><span class="ok-pill">OK</span></span></li>
+          <li><span class="k">Watchdog — spot_feed</span><span class="v"><span class="ok-pill">OK</span></span></li>
+          <li><span class="k">Watchdog — book_feed</span><span class="v"><span class="ok-pill">OK</span></span></li>
+          <li><span class="k">Watchdog — event_loop</span><span class="v"><span class="ok-pill">OK</span></span></li>
+          <li><span class="k">Escalations</span><span class="v">None</span></li>
+          <li><span class="k">Feeds — spot ws / book ws / us_book</span><span class="v">ok</span></li>
+          <li><span class="k">Book source</span><span class="v">us</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Execution state</h3>
+        <ul class="stat-list">
+          <li><span class="k">API RTT — median / p95</span><span class="v">152 ms / 201 ms</span></li>
+          <li><span class="k">Entries halted</span><span class="v">No</span></li>
+          <li><span class="k">Open position</span><span class="v">None</span></li>
+          <li><span class="k">Reconcile checks</span><span class="v">222</span></li>
+          <li><span class="k">Reconcile divergences</span><span class="v"><span class="warn-pill">2</span></span></li>
+          <li><span class="k">Reconcile failures</span><span class="v"><span class="warn-pill">1</span></span></li>
+          <li><span class="k">Maker attempts / fills</span><span class="v">4 / 0</span></li>
+          <li><span class="k">Unbooked legs today</span><span class="v">0</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PER-WINDOW LOG -->
+  <section aria-labelledby="log-h">
+    <h2 id="log-h" style="margin-bottom:10px">Per-window log</h2>
+    <details class="log">
+      <summary>All 31 live windows — Dec 8 (PT) <span class="count">P/L · held-to-settlement P/L</span></summary>
+      <div class="inner">
+        <div class="tblwrap" style="border:none">
+        <table>
+          <thead><tr><th>Start (PT)</th><th class="num">P/L</th><th class="num">Held</th><th class="num">Delta</th></tr></thead>
+          <tbody id="logBody"></tbody>
+          <tfoot>
+            <tr class="total"><td>Total — 31 windows (bot ledger)</td><td class="num neg">−$3.96</td><td class="num">—</td><td class="num">—</td></tr>
+          </tfoot>
+        </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink2);margin:10px 0 4px">No unbooked or settlement-unknown windows today.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- KNOWN DISTORTIONS -->
+  <section aria-labelledby="dist-h">
+    <h2 id="dist-h" style="font-size:16px">Known distortions</h2>
+    <div class="smallprint">
+      <ol>
+        <li>Penny-fill window <span class="mono">btc-updown-15m-1795441500</span> (paper era): +$1,517.95 in the ledger on a 0.055 entry fill (brief’s known-instance figure +$1,681.41); excluded from all adjusted figures.</li>
+        <li>One era leg settlement-unknown: <span class="mono">btc-updown-15m-1795449600</span>, booked $0.</li>
+        <li>Status/state cash and cumulative fields do not reconcile with the learning ledger — excluded.</li>
+        <li>Dec 7 live figures were restated after the Dec 8 bookings fix (both trade legs now read at startup reconstruction).</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Sources: bot learning ledger (fill_basis = live for live figures; paper era adjusted series as noted) and status.json at 22:53 PT, Dec 8, 2026. Venue counter figures are Unverified for bot P/L and are omitted from this edition. All P/L signed; numerals tabular.
+  </footer>
+
+</main>
+<script>
+(function(){
+  // ---- Per-window log ----
+  var rows = [
+    ["00:15",4.76,4.99],["00:30",-5.20,3.18],["01:15",4.04,4.52],["01:45",3.99,4.49],
+    ["02:15",7.57,8.09],["02:30",11.85,12.52],["04:15",11.53,12.52],["04:30",-7.84,7.84],
+    ["04:45",9.62,9.91],["05:15",-6.25,7.54],["05:30",-7.69,-20.42],["05:45",-8.49,-19.81],
+    ["06:00",-19.19,-12.60],["06:45",2.56,3.03],["07:15",-8.77,-17.83],["07:30",6.98,7.25],
+    ["07:45",-6.98,-19.32],["08:00",-5.10,-20.43],["08:30",-7.96,-12.77],["10:00",-6.16,11.99],
+    ["10:15",6.44,6.92],["10:30",4.52,4.99],["11:15",-1.97,-12.95],["12:15",-4.25,-19.25],
+    ["16:00",4.78,4.98],["16:15",5.17,5.93],["16:30",5.60,6.25],["19:15",0,0.36],
+    ["19:30",0,0.08],["19:45",0.91,1],["21:15",1.57,1.92]
+  ];
+  function fmt(v){ if(v===0) return "$0.00"; return (v>0?"+$":"−$")+Math.abs(v).toFixed(2); }
+  function cls(v){ return v>0?"pos":(v<0?"neg":""); }
+  var tb = document.getElementById("logBody");
+  var html = "";
+  rows.forEach(function(r){
+    var d = r[1]-r[2];
+    html += '<tr><td class="num">'+r[0]+'</td><td class="num '+cls(r[1])+'">'+fmt(r[1])+'</td><td class="num '+cls(r[2])+'">'+fmt(r[2])+'</td><td class="num '+cls(d)+'">'+fmt(Math.round(d*100)/100)+'</td></tr>';
+  });
+  tb.innerHTML = html;
+
+  // ---- Paper-era cumulative curve ----
+  var data = [
+    ["Nov 22",457.36],["Nov 23",969.51],["Nov 24",1233.35],["Nov 25",1530.62],
+    ["Nov 26",1759.20],["Nov 27",2026.86],["Nov 28",2226.49],["Nov 29",2562.74],
+    ["Nov 30",2794.64],["Dec 1",3014.10],["Dec 2",3225.78],["Dec 3",3608.80],
+    ["Dec 4",3917.89],["Dec 5",4194.39],["Dec 6",4385.51],["Dec 7",4595.61]
+  ];
+  var W=860,H=300,pl=64,pr=16,pt=18,pb=34;
+  var iw=W-pl-pr, ih=H-pt-pb;
+  var max=5000, min=0;
+  function X(i){ return pl + iw*i/(data.length-1); }
+  function Y(v){ return pt + ih*(1-(v-min)/(max-min)); }
+  var svg = document.getElementById("chart");
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+  // gridlines + y labels at 0,1000,...,5000
+  for(var g=0; g<=5000; g+=1000){
+    svg.appendChild(el("line",{x1:pl,x2:W-pr,y1:Y(g),y2:Y(g),"class":"grid-line"}));
+    var t=el("text",{x:pl-8,y:Y(g)+3.5,"text-anchor":"end","class":"axis-label"});
+    t.textContent = g===0 ? "$0" : "$"+(g/1000)+"k";
+    svg.appendChild(t);
+  }
+  // x labels: first, some intermediates, last
+  [0,4,8,12,15].forEach(function(i){
+    var t=el("text",{x:X(i),y:H-12,"text-anchor":"middle","class":"axis-label"});
+    t.textContent=data[i][0];
+    svg.appendChild(t);
+  });
+  // area + line
+  var dAttr="", areaAttr="";
+  data.forEach(function(p,i){
+    dAttr += (i===0?"M":"L")+X(i).toFixed(1)+","+Y(p[1]).toFixed(1)+" ";
+  });
+  areaAttr = dAttr + "L"+X(data.length-1).toFixed(1)+","+(pt+ih)+" L"+pl+","+(pt+ih)+" Z";
+  svg.appendChild(el("path",{d:areaAttr,"class":"curve-area"}));
+  svg.appendChild(el("path",{d:dAttr,"class":"curve-line"}));
+  // points
+  var readout=document.getElementById("chartReadout");
+  var dots=[];
+  function money(v){ return "+$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function setActive(i){
+    dots.forEach(function(dt,j){ dt.classList.toggle("active", j===i); });
+    readout.innerHTML = "<strong>"+data[i][0]+" · "+money(data[i][1])+"</strong> cumulative — paper era, adjusted";
+  }
+  data.forEach(function(p,i){
+    var hit=el("circle",{cx:X(i),cy:Y(p[1]),r:14,fill:"transparent","class":"chart-pt",tabindex:"0",role:"button","aria-label":p[0]+" cumulative "+money(p[1])});
+    var dot=el("circle",{cx:X(i),cy:Y(p[1]),r:i===data.length-1?4.5:3,"class":"pt-dot"});
+    hit.addEventListener("pointerenter",function(){setActive(i);});
+    hit.addEventListener("click",function(){setActive(i);});
+    hit.addEventListener("focus",function(){setActive(i);});
+    svg.appendChild(dot); svg.appendChild(hit);
+    dots.push(dot);
+  });
+  dots[dots.length-1].classList.add("active");
+
+  // ---- Live Dec 8 intraday cumulative curve (from the per-window log) ----
+  var cum=[], run=0;
+  rows.forEach(function(r){ run=Math.round((run+r[1])*100)/100; cum.push(run); });
+  var LW=860, LH=280, lpl=52, lpr=16, lpt=16, lpb=32;
+  var liw=LW-lpl-lpr, lih=LH-lpt-lpb;
+  var lmax=60, lmin=-40;
+  function LX(i){ return lpl + liw*i/(rows.length-1); }
+  function LY(v){ return lpt + lih*(1-(v-lmin)/(lmax-lmin)); }
+  var lsvg=document.getElementById("liveChart");
+  for(var lg=-40; lg<=60; lg+=20){
+    lsvg.appendChild(el("line",{x1:lpl,x2:LW-lpr,y1:LY(lg),y2:LY(lg),"class":"grid-line",style: lg===0 ? "stroke:var(--line2)" : ""}));
+    var lt=el("text",{x:lpl-8,y:LY(lg)+3.5,"text-anchor":"end","class":"axis-label"});
+    lt.textContent = (lg>0?"+$":(lg<0?"−$":"$"))+Math.abs(lg);
+    lsvg.appendChild(lt);
+  }
+  [0,8,16,23,30].forEach(function(i){
+    var t=el("text",{x:LX(i),y:LH-10,"text-anchor":"middle","class":"axis-label"});
+    t.textContent=rows[i][0];
+    lsvg.appendChild(t);
+  });
+  var ld="";
+  cum.forEach(function(v,i){ ld += (i===0?"M":"L")+LX(i).toFixed(1)+","+LY(v).toFixed(1)+" "; });
+  lsvg.appendChild(el("path",{d:ld,"class":"curve-line"}));
+  var lreadout=document.getElementById("liveReadout");
+  var ldots=[];
+  function smoney(v){ if(v===0) return "$0.00"; return (v>0?"+$":"−$")+Math.abs(v).toFixed(2); }
+  function lSetActive(i){
+    ldots.forEach(function(dt,j){ dt.classList.toggle("active", j===i); });
+    lreadout.innerHTML = "<strong>"+rows[i][0]+" · window "+smoney(rows[i][1])+" · cumulative "+smoney(cum[i])+"</strong>";
+  }
+  cum.forEach(function(v,i){
+    var dot=el("circle",{cx:LX(i),cy:LY(v),r:i===cum.length-1?4.5:3,"class":"pt-dot"});
+    var hit=el("circle",{cx:LX(i),cy:LY(v),r:13,fill:"transparent","class":"chart-pt",tabindex:"0",role:"button","aria-label":rows[i][0]+" window "+smoney(rows[i][1])+", cumulative "+smoney(cum[i])});
+    hit.addEventListener("pointerenter",function(){lSetActive(i);});
+    hit.addEventListener("click",function(){lSetActive(i);});
+    hit.addEventListener("focus",function(){lSetActive(i);});
+    lsvg.appendChild(dot); lsvg.appendChild(hit);
+    ldots.push(dot);
+  });
+  ldots[ldots.length-1].classList.add("active");
+})();
+</script>
+</body>
+</html>

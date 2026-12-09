@@ -548,7 +548,7 @@ class Config:
     # bookings) for markets whose window START is at/after the
     # anchor's window start. The re-anchored ledger cumulative is NOT
     # used (it spans pre-flip venue history). Anchor: the Dec-7 live
-    # flip, 2026-12-08T03:31:00Z, venue balance at flip $1,219.84 —
+    # flip, 2026-12-08T03:31:00Z, venue balance at flip $1,012.47 —
     # so the stop fires at a venue-final tally of -$1000.00
     # (balance ~$220 equivalent, modulo unbooked-window lag: a
     # market books when its venue final lands, and the startup
